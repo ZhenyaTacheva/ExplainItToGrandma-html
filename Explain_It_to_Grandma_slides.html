@@ -1,0 +1,829 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+#vmodal{position:fixed;inset:0;background:rgba(20,27,38,.82);display:none;align-items:center;justify-content:center;z-index:9999}
+body.vopen #vmodal{display:flex}
+#vmodal .vbox{position:relative;width:min(92vw,calc(82vh*16/9));background:#fbf8ef;border-radius:16px;padding:14px 14px 10px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#vmodal video{display:block;width:100%;border-radius:10px;background:#000}
+#vmodal p{margin:8px 4px 0;font:15px/1.4 'Atkinson Hyperlegible',Arial,sans-serif;color:#3d4757}
+#vclose{position:absolute;top:-16px;right:-12px;background:#1b2533;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:700 14px Arial,sans-serif;cursor:pointer}
+</style></head><body>
+<title>Grandma Final Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=Young+Serif&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a 16:9 stage (1280×720) scaled to the window; four scenes, one at a time, each with one orchestrated entrance. Single committed look (dark ink frame, warm paper scenes). */
+:root{
+  --ink:#1b2533; --ink-2:#26334a; --paper:#fbf8ef; --line:#dcd5c3;
+  --sage:#4f7a68; --sage-2:#dfeae3; --mustard:#d6a42a; --brick:#c4583f; --sky:#4f8fd6;
+  --pencil:#2a3a6b; --muted:#6a7584; --on-ink:#eef2f6; --on-ink-muted:#a9b6c6;
+  --f-display:'Young Serif', Georgia, serif;
+  --f-body:'Atkinson Hyperlegible', system-ui, sans-serif;
+  --f-hand:'Caveat', 'Comic Sans MS', cursive;
+  --f-mono:'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--on-ink);font-family:var(--f-body);overflow:hidden}
+.viewport{position:fixed;inset:0;display:grid;place-items:center}
+.stage{position:absolute;left:50%;top:calc(50% - 30px);width:1280px;height:720px;transform-origin:center center;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease}
+.slide.on{opacity:1;visibility:visible}
+.svgfill{position:absolute;inset:0}
+.svgfill svg{width:100%;height:100%;display:block}
+h1,h2{font-family:var(--f-display);font-weight:400;margin:0;text-wrap:balance}
+.eyebrow{font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.hand{font-family:var(--f-hand)}
+.mono{font-family:var(--f-mono)}
+
+/* ---------- controls ---------- */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;
+  background:rgba(27,37,51,.85);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 10px;z-index:5}
+.nav button{background:none;border:none;color:var(--on-ink);font:inherit;font-size:15px;cursor:pointer;padding:6px 10px;border-radius:999px}
+.nav button:hover{background:rgba(255,255,255,.08)}
+.nav button:focus-visible{outline:2px solid var(--mustard);outline-offset:2px}
+.dots{display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer}
+.dots i.on{background:var(--mustard)}
+.count{font-family:var(--f-mono);font-size:13px;color:var(--on-ink-muted);min-width:38px;text-align:center}
+
+/* ---------- 1 cover ---------- */
+.cover{background:var(--paper);color:var(--ink)}
+.cover .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,248,239,.82),rgba(251,248,239,.7) 48%,rgba(251,248,239,.1) 56%,rgba(251,248,239,.35))}
+.cover .titlebox{position:absolute;left:70px;top:58px;width:640px}
+.cover h1{font-size:84px;line-height:.98;color:var(--ink)}
+.cover h1 em{font-style:normal;color:var(--brick)}
+.cover .sub{font-size:24px;line-height:1.35;margin-top:18px;color:#3d4757;max-width:560px}
+.cover .speech{position:absolute;right:70px;top:70px;width:360px;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:18px 22px;
+  font-family:var(--f-hand);font-size:32px;line-height:1.1;color:var(--pencil);transform:rotate(2deg);box-shadow:6px 6px 0 var(--ink)}
+.cover .speech::after{content:"";position:absolute;left:46px;bottom:-22px;width:30px;height:30px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.cover .speech small{display:block;font-family:var(--f-body);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.doors{position:absolute;left:70px;right:70px;bottom:112px;display:grid;grid-template-columns:repeat(6,1fr);gap:22px;align-items:end}
+.door{position:relative;height:205px;border-radius:999px 999px 4px 4px;background:var(--door);border:6px solid color-mix(in srgb,var(--door) 80%,#000);box-shadow:0 10px 24px rgba(30,36,48,.18)}
+.door .inner{position:absolute;inset:16px 16px 12px;border-radius:999px 999px 2px 2px;border:1.5px solid rgba(255,255,255,.35)}
+.door .emo{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:44px;line-height:1;transform:translateY(-50%)}
+.door .knob{position:absolute;right:11%;top:52%;width:13px;height:13px;border-radius:50%;background:#e8c87e}
+.door b{position:absolute;left:-6px;right:-6px;top:calc(100% + 10px);text-align:center;font-size:15px;color:var(--ink)}
+.door b small{display:block;font-weight:400;font-size:12px;color:#6b7280;margin-top:2px}
+.topicchip{position:absolute;left:70px;bottom:342px;display:flex;align-items:center;gap:10px;font-size:13px;color:#3d4757}
+.topicchip span{letter-spacing:.14em;font-weight:700;font-size:11px;color:#6b7280}
+.topicchip i{font-style:normal;background:#eef2ee;border:1px solid #d5ddd6;border-radius:10px;padding:7px 14px;font-size:15px;color:var(--ink)}
+.on .door{animation:doorIn .6s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:calc(var(--i) * 90ms + 200ms)}
+@keyframes doorIn{from{transform:translateY(40px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.cover .qr{position:absolute;left:660px;top:92px;width:150px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 12px 8px;box-shadow:5px 5px 0 var(--brick);text-align:center}
+.cover .qr svg{display:block;width:124px;height:124px}
+.cover .qr span{display:block;margin-top:7px;font-family:var(--f-hand);font-size:21px;line-height:1;color:var(--pencil)}
+.cover .meta{position:absolute;left:70px;right:70px;bottom:22px;display:flex;justify-content:space-between;font-size:14px;color:#4b5565}
+.cover .meta span{background:rgba(251,248,239,.92);padding:5px 12px;border-radius:999px;color:var(--ink)}
+.cover .meta span:first-child{font-weight:600}
+
+/* ---------- 2 idea ---------- */
+.idea{background:var(--paper);color:var(--ink)}
+.bgscene{position:absolute;inset:0}
+.bgscene svg{width:100%;height:100%;display:block}
+.bgveil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,248,239,.9) 0%,rgba(251,248,239,.8) 46%,rgba(251,248,239,.05) 72%)}
+.thanks .bgveil{background:linear-gradient(180deg,rgba(251,248,239,.86) 0%,rgba(251,248,239,.8) 21%,rgba(251,248,239,.3) 34%,rgba(251,248,239,.35) 80%,rgba(251,248,239,.7) 100%)}
+.idea .left{position:absolute;left:70px;top:64px;width:500px}
+.idea h2{font-size:56px;line-height:1.02}
+.idea h2 s{text-decoration-thickness:5px;text-decoration-color:var(--brick);color:#8a8f98}
+.idea .lede{font-size:21px;line-height:1.45;margin-top:20px;color:#3d4757}
+.idea .lede{font-size:19px;margin-top:14px}
+.idea .chips{display:flex;gap:8px;margin-top:14px}
+.idea .chips span{background:#f1ebe0;border-radius:999px;padding:4px 12px;font-size:13px;color:#3d4757}
+.idea .chips b{color:var(--brick)}
+.idea .steps3{display:grid;gap:10px;margin-top:16px;position:relative}
+.idea .st{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:10px 16px 10px 12px;box-shadow:4px 4px 0 var(--sage, #4f7a64)}
+.idea .st .ic{width:52px;height:52px;border-radius:12px;background:#f6efe2;display:grid;place-items:center;font-size:26px}
+.idea .st h4{margin:0;font-family:var(--f-display);font-size:21px;font-weight:400;color:var(--ink)}
+.idea .st p{margin:2px 0 0;font-size:14px;line-height:1.35;color:#3d4757}
+.on .idea .st, .idea.on .st{animation:pop .5s both;animation-delay:calc(var(--i) * 160ms + 300ms)}
+.idea .facts{display:grid;gap:12px;margin-top:28px}
+.idea .fact{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.idea .fact .n{font-family:var(--f-display);font-size:34px;color:var(--brick);text-align:center}
+.idea .fact p{margin:0;font-size:15px;line-height:1.35}
+.idea .fact cite{display:block;font-style:normal;color:var(--muted);font-size:12px;margin-top:2px}
+.phone{position:absolute;right:70px;top:46px;width:560px;height:600px;background:#fff;border:2px solid var(--ink);border-radius:26px;box-shadow:10px 10px 0 var(--sage);overflow:hidden}
+.phone .bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700}
+.phone .bar span{font-family:var(--f-mono);font-size:12px;font-weight:400;color:var(--muted);margin-left:auto}
+.chat{padding:16px 18px;display:grid;gap:12px}
+.msg{max-width:84%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.35;opacity:0}
+.msg.p{background:var(--paper);border:1px solid var(--line);font-family:var(--f-hand);font-size:25px;line-height:1.1;color:var(--pencil);border-top-left-radius:4px}
+.msg.me{justify-self:end;background:var(--sage);color:#fff;border-top-right-radius:4px}
+.msg.tip{justify-self:center;max-width:94%;background:#fdf1d2;border:1.5px dashed var(--mustard);font-size:14px}
+.msg.tip b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;color:#8a6a10}
+.on .msg{animation:pop .45s ease-out both;animation-delay:calc(var(--d) * 1ms)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.meter{position:absolute;left:18px;right:18px;bottom:16px;display:flex;gap:8px;align-items:center;font-family:var(--f-hand);font-size:22px;color:var(--brick)}
+.meter i{width:26px;height:26px;border-radius:50%;border:2.5px dashed #9aa3ad}
+.on .meter i.fill{animation:fill .4s ease both;animation-delay:calc(var(--d) * 1ms)}
+@keyframes fill{to{background:var(--sage);border:2.5px solid var(--sage)}}
+
+/* ---------- 3 tech ---------- */
+.tech{background:radial-gradient(120% 90% at 20% 0%,#4a5d7c 0%,#3a4b66 45%,#2f3d55 100%);color:var(--on-ink)}
+.tech .layer{background:rgba(255,255,255,.09)!important;border-color:rgba(255,255,255,.18)!important}
+.tech .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px}
+.tech .head{position:absolute;left:64px;top:48px;right:64px;display:flex;justify-content:space-between;align-items:flex-end}
+.tech h2{font-size:50px}
+.tech .eyebrow{color:var(--mustard)}
+.stack{position:absolute;left:64px;top:150px;width:560px;display:grid;gap:18px}
+.layer{position:relative;display:grid;grid-template-columns:68px 1fr;gap:16px;align-items:center;background:var(--ink-2);border:1.5px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;opacity:0}
+.on .layer{animation:slideIn .5s ease-out both;animation-delay:calc(var(--i) * 160ms + 150ms)}
+@keyframes slideIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.layer .badge{width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:13px;line-height:1.1;text-align:center}
+.layer h3{margin:0;font-size:22px;font-family:var(--f-display);font-weight:400}
+.layer h3 small{font-family:var(--f-mono);font-size:12px;color:var(--mustard);margin-left:8px;letter-spacing:.05em;text-transform:uppercase}
+.layer p{margin:4px 0 0;font-size:15px;line-height:1.35;color:var(--on-ink-muted)}
+.layer p code{font-family:var(--f-mono);font-size:13px;color:var(--on-ink);background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px}
+.pipe{position:absolute;left:96px;width:4px;height:18px;background:repeating-linear-gradient(180deg,var(--mustard) 0 5px,transparent 5px 10px);background-size:4px 10px}
+.on .pipe{animation:flow .6s linear infinite}
+@keyframes flow{to{background-position:0 10px}}
+.json{position:absolute;right:64px;top:150px;width:532px;background:#0f1622;border:1.5px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden}
+.json .tabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1);font-family:var(--f-mono);font-size:12px;color:var(--on-ink-muted)}
+.json .tabs span{padding:3px 10px;border-radius:6px}
+.json .tabs span.on{background:rgba(214,164,42,.18);color:var(--mustard)}
+.json pre{margin:0;padding:16px 18px;font-family:var(--f-mono);font-size:14.5px;line-height:1.55;color:#d6e2ee;min-height:268px;white-space:pre-wrap}
+.json .k{color:#8fc9b0}.json .s{color:#f0c66b}.json .c{color:#7d8ea3}
+.chain{position:absolute;left:64px;right:64px;bottom:58px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{position:relative;background:rgba(79,122,104,.18);border:1.5px solid var(--sage);border-radius:14px;padding:12px 14px;opacity:0}
+.on .step{animation:pop .4s ease-out both;animation-delay:calc(var(--i) * 140ms + 900ms)}
+.step b{display:block;font-family:var(--f-display);font-weight:400;font-size:19px}
+.step span{font-size:13px;color:var(--on-ink-muted);line-height:1.3;display:block;margin-top:2px}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:var(--mustard);font-size:20px}
+.step .claude{position:absolute;right:10px;top:10px;font-family:var(--f-mono);font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(214,164,42,.2);color:var(--mustard)}
+
+/* ---------- 4 lessons ---------- */
+.thanks{background:var(--paper);color:var(--ink)}
+.thanks .head{position:absolute;left:70px;top:56px;right:70px}
+.thanks h2{font-size:52px}
+.thanks .eyebrow{color:var(--brick)}
+.bugs{position:absolute;left:70px;top:178px;width:600px;display:grid;gap:14px}
+.bug{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:14px 18px;box-shadow:4px 4px 0 var(--ink);opacity:0}
+.on .bug{animation:pop .45s ease-out both;animation-delay:calc(var(--i) * 180ms + 150ms)}
+.bug .was{font-size:16px;line-height:1.3}
+.bug .was b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brick);margin-bottom:3px}
+.bug .fix{font-size:15px;line-height:1.3;color:#3d4757;border-left:2px dashed var(--line);padding-left:14px}
+.bug .fix b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:3px}
+.stamp{position:absolute;right:-14px;top:-12px;font-family:var(--f-mono);font-weight:600;font-size:12px;letter-spacing:.12em;color:var(--sage);border:2.5px solid var(--sage);border-radius:6px;padding:3px 8px;background:var(--paper);transform:rotate(8deg);opacity:0}
+.on .stamp{animation:stamp .35s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i) * 180ms + 650ms)}
+@keyframes stamp{from{opacity:0;transform:rotate(8deg) scale(2)}to{opacity:1;transform:rotate(8deg) scale(1)}}
+.toolbox{position:absolute;right:70px;top:178px;width:470px}
+.toolbox h3{font-family:var(--f-display);font-weight:400;font-size:24px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:15px;padding:7px 13px;border-radius:999px;background:var(--sage-2);color:#24463a;border:1px solid #c5d6cc}
+.next{margin-top:26px;background:var(--ink);color:var(--on-ink);border-radius:18px;padding:20px 22px}
+.next .eyebrow{color:var(--mustard);font-size:12px}
+.next p{margin:8px 0 0;font-size:17px;line-height:1.4}
+.live{position:absolute;display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px 10px 14px;font-family:var(--f-mono);font-size:14px;box-shadow:4px 4px 0 var(--brick);transition:transform .15s}
+.live:hover{transform:translate(-2px,-2px)}
+.live .pulse{width:10px;height:10px;border-radius:50%;background:#5ad17a;box-shadow:0 0 0 0 rgba(90,209,122,.7);animation:pulse 1.8s infinite}
+.live b{font-family:var(--f-body);font-weight:700;letter-spacing:.08em;font-size:11px;color:var(--mustard)}
+@keyframes pulse{to{box-shadow:0 0 0 12px rgba(90,209,122,0)}}
+.cover .live{right:70px;top:292px}
+.thanks .live{left:730px;top:549px}
+.closing{position:absolute;left:70px;bottom:44px;font-family:var(--f-hand);font-size:40px;color:var(--pencil)}
+
+@media (prefers-reduced-motion: reduce){
+  .slide{transition:none}
+  .on .door,.on .msg,.on .layer,.on .step,.on .bug,.on .stamp,.on .meter i.fill{animation:none;opacity:1}
+  .on .meter i.fill{background:var(--sage);border:2.5px solid var(--sage)}
+  .on .pipe{animation:none}
+}
+
+/* ---------- voices ---------- */
+.say{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 13px 6px 10px;font-family:var(--f-body);font-size:13px;font-weight:600;box-shadow:3px 3px 0 var(--brick);transition:transform .15s}
+.say:hover{transform:translate(-1px,-1px)}
+.say .ico{font-size:15px;line-height:1}
+.say.playing{background:var(--brick);box-shadow:3px 3px 0 var(--ink)}
+.say.playing .ico{animation:wob .6s ease-in-out infinite alternate}
+@keyframes wob{to{transform:scale(1.25)}}
+.cover .speech .say{position:absolute;right:16px;bottom:-16px;transform:rotate(-2deg)}
+.phone .say{margin-left:auto;margin-right:10px;font-size:12px;padding:5px 11px 5px 9px}
+.thanks .say.gr{position:absolute;left:840px;bottom:50px}
+.msg.talking{outline:3px solid var(--mustard);outline-offset:2px}
+
+/* ---------- 4 thank you ---------- */
+.thanks .ty{position:absolute;left:70px;top:105px;width:640px}
+.thanks .ty .eyebrow{color:var(--brick)}
+.thanks .big{font-size:118px;line-height:1;margin-top:10px;color:var(--ink)}
+.thanks .q{font-family:var(--f-display);font-size:40px;margin-top:14px;color:var(--ink)}
+.thanks .q span{font-family:var(--f-hand);color:var(--pencil);font-size:38px}
+.thanks .gbubble{position:relative;margin-top:34px;width:430px;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:16px 22px 22px;font-family:var(--f-hand);font-size:30px;line-height:1.1;color:var(--pencil);transform:rotate(-1.5deg);box-shadow:6px 6px 0 var(--ink)}
+.thanks .gbubble small{display:block;font-family:var(--f-body);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.thanks .gbubble::after{content:"";position:absolute;left:46px;bottom:-17px;width:26px;height:26px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.thanks .gbubble .say{position:absolute;right:16px;bottom:-16px}
+.thanks .qrbig{position:absolute;right:90px;top:120px;width:330px;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:26px 26px 20px;box-shadow:8px 8px 0 var(--brick);text-align:center}
+.thanks .qrbig svg{display:block;width:276px;height:276px}
+.thanks .qrbig .hand{display:block;margin-top:12px;font-family:var(--f-hand);font-size:27px;color:var(--pencil)}
+.thanks .qrbig .url{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-family:var(--f-mono);font-size:13px;color:var(--ink);text-decoration:none}
+.thanks .qrbig .pulse{width:9px;height:9px;border-radius:50%;background:#5ad17a;animation:pulse 1.8s infinite}
+.thanks .names{position:absolute;left:70px;bottom:30px;background:rgba(251,248,239,.92);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink)}
+.on.thanks .ty>*, .thanks.on .ty>*{animation:pop .5s both}
+.thanks.on .big{animation-delay:.1s} .thanks.on .q{animation-delay:.35s} .thanks.on .gbubble{animation-delay:.6s}
+.thanks.on .qrbig{animation:pop .6s .3s both}
+.thanks .next{position:absolute;right:90px;top:578px;width:330px;margin:0;padding:16px 22px;box-shadow:5px 5px 0 var(--sage)}
+.thanks .next p{margin-top:6px}
+.thanks .next .eyebrow{color:var(--mustard)}
+.thanks .next b{color:var(--mustard);font-weight:700}
+.thanks.on .next{animation:pop .5s .85s both}
+
+
+/* ---------- shared pieces for the long deck ---------- */
+.paper{background:var(--paper);color:var(--ink)}
+.hd{position:absolute;left:70px;top:50px;right:70px}
+.hd h2{font-size:46px;line-height:1.05;margin-top:8px}
+.hd .eyebrow{color:var(--brick)}
+.hd.sage .eyebrow{color:var(--sage)}
+.card{position:absolute;background:#fff;border:1.5px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--sage);padding:18px 20px}
+.card.b{box-shadow:5px 5px 0 var(--brick)}
+.card.m{box-shadow:5px 5px 0 var(--mustard)}
+.card.dark{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.card h3{font-family:var(--f-display);font-weight:400;font-size:23px;margin:0 0 6px;line-height:1.15}
+.card p{margin:0;font-size:16px;line-height:1.42;color:#3d4757}
+.card.dark p{color:var(--on-ink-muted)}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:15.5px;line-height:1.45;color:#3d4757}
+.card ul li{margin-bottom:5px}
+.card cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--muted)}
+.big-emo{font-size:46px;line-height:1;margin-bottom:12px}
+.pop{opacity:0}
+.on .pop{animation:pop .5s ease-out both;animation-delay:calc(var(--i,0) * 140ms + 200ms)}
+.take{position:absolute;left:70px;right:70px;font-family:var(--f-hand);font-size:36px;line-height:1.1;color:var(--pencil)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;font-weight:600;padding:3px 9px;border-radius:6px;border:2px solid currentColor;transform:rotate(-3deg)}
+.tag.done{color:var(--sage)} .tag.plan{color:var(--muted)}
+
+/* problem */
+.prob .card{top:180px;width:350px;height:330px}
+.prob .card h3{font-size:25px}
+
+/* idea (reuses phone) */
+.idea .rq{margin-top:22px;background:var(--ink);color:var(--on-ink);border-radius:16px;padding:16px 20px;box-shadow:5px 5px 0 var(--brick)}
+.idea .rq b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard);margin-bottom:6px}
+.idea .rq p{margin:0;font-family:var(--f-display);font-size:19px;line-height:1.35}
+
+/* literature */
+.lit .card{top:180px;width:262px;height:420px}
+.lit .card .big-emo{font-size:38px}
+
+/* hcp steps */
+.hcp .note{position:absolute;left:70px;top:150px;right:70px;font-size:17px;color:#3d4757}
+.hcp .cols{position:absolute;left:70px;right:70px;top:205px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.hcp .col{display:grid;gap:10px;align-content:start}
+.hcp .num{width:44px;height:44px;border-radius:50%;background:var(--brick);color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-size:22px;margin:0 auto}
+.hcp .name{text-align:center;font-weight:700;font-size:16px}
+.hcp .did{background:#fff;border:1.5px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--sage);padding:12px;min-height:118px;font-size:15px;line-height:1.35;display:grid;place-items:center;text-align:center}
+.hcp .more{background:#eceae3;border:1.5px dashed #9aa3ad;border-radius:12px;padding:12px;min-height:96px;font-size:14.5px;line-height:1.35;color:var(--muted);display:grid;place-items:center;text-align:center}
+.hcp .legend{position:absolute;left:70px;bottom:44px;font-size:14px;color:var(--muted)}
+.hcp .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin:0 6px 0 14px}
+
+/* design requirements */
+.dr .grid8{position:absolute;left:70px;right:70px;top:170px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dr .t{position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--sage);padding:16px 18px;min-height:205px}
+.dr .t.new{box-shadow:4px 4px 0 var(--brick)}
+.dr .t .d{font-family:var(--f-display);font-size:30px;color:var(--sage)}
+.dr .t.new .d{color:var(--brick)}
+.dr .t .e{position:absolute;right:16px;top:14px;font-size:30px}
+.dr .t h4{margin:8px 0 6px;font-size:18px;line-height:1.2}
+.dr .t p{margin:0;font-size:14.5px;line-height:1.4;color:#3d4757}
+.dr .t .newb{position:absolute;right:14px;bottom:12px;font-family:var(--f-hand);font-size:22px;color:var(--brick)}
+
+/* start page mock */
+.start .mock{position:absolute;left:470px;top:150px;width:740px;height:520px;background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--sage);padding:20px 24px;overflow:hidden}
+.start .mock .lbl{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--muted);margin:0 0 8px}
+.start .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.start .ch{border:1.5px solid #cfd6d1;border-radius:999px;padding:6px 12px;font-size:14px;background:#f6f8f6}
+.start .ch.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.start .dd{border:1.5px solid #cfd6d1;border-radius:10px;padding:8px 14px;font-size:15px;background:#eef2ee;display:flex;justify-content:space-between;margin-bottom:14px}
+.start .dd small{color:var(--muted)}
+.start .mdoors{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:6px}
+.start .md{position:relative;height:150px;border-radius:999px 999px 4px 4px;background:var(--door);border:4px solid color-mix(in srgb,var(--door) 80%,#000)}
+.start .md .e{position:absolute;left:0;right:0;top:40%;text-align:center;font-size:30px;transform:translateY(-50%)}
+.start .md .k{position:absolute;right:10%;top:52%;width:9px;height:9px;border-radius:50%;background:#e8c87e}
+.start .md b{position:absolute;left:-4px;right:-4px;top:calc(100% + 6px);text-align:center;font-size:12px}
+.start .md .rib{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:var(--mustard);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:999px;white-space:nowrap;opacity:0}
+.on.start .md .rib{animation:pop .4s ease-out both;animation-delay:calc(var(--i) * 120ms + 1200ms)}
+.on.start .md{animation:doorIn .55s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:calc(var(--i) * 80ms + 300ms)}
+.start .flow{position:absolute;left:70px;top:160px;width:360px;display:grid;gap:16px}
+.start .fl{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.start .fl .num{width:44px;height:44px;border-radius:50%;background:var(--brick);color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-size:21px}
+.start .fl h4{margin:2px 0 3px;font-size:18px}
+.start .fl p{margin:0;font-size:14.5px;line-height:1.35;color:#3d4757}
+
+/* session */
+.sess .card{top:175px;width:350px;height:300px}
+.sess .card .big-emo{font-size:40px}
+.sess .notebook{position:absolute;left:70px;right:70px;top:520px;background:#fff;border:1.5px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--mustard);padding:14px 22px;display:flex;align-items:center;gap:26px}
+.sess .notebook .t{font-family:var(--f-hand);font-size:28px;color:var(--brick);white-space:nowrap}
+.sess .idea-l{display:flex;align-items:center;gap:8px;font-size:15px;color:#3d4757}
+.sess .tick{width:26px;height:26px}
+.sess .tick path{stroke:var(--sage);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:40;stroke-dashoffset:40}
+.on.sess .tick path{animation:draw .5s ease-out forwards;animation-delay:calc(var(--i) * 500ms + 900ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sess .count2{margin-left:auto;font-size:14px;color:var(--muted);white-space:nowrap}
+
+/* everyone */
+.every .card{width:520px;height:195px;padding-left:118px}
+.every .card .big-emo{position:absolute;left:24px;top:22px;font-size:54px}
+.every .langdemo{position:absolute;right:70px;top:100px;width:0}
+.every .greet{position:absolute;left:70px;right:70px;top:606px;display:flex;align-items:center;gap:14px}
+.every .greet .flag{font-family:var(--f-mono);font-size:13px;background:var(--ink);color:#fff;border-radius:6px;padding:4px 8px}
+.every .greet .g{font-family:var(--f-hand);font-size:30px;color:var(--pencil);transition:opacity .35s}
+
+/* tech (extends pitch) */
+.tech .how{position:absolute;left:64px;right:64px;bottom:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tech .how .step b{font-size:17px}
+
+/* chain -> one call */
+.chain2 .lane{position:absolute;left:70px;right:70px;display:flex;align-items:center;gap:12px}
+.chain2 .lane .lab{width:150px;font-weight:700;font-size:15px}
+.chain2 .lane .lab small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.chain2 .bx{background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.3;box-shadow:3px 3px 0 var(--sage);opacity:0}
+.chain2 .bx b{display:block;font-family:var(--f-display);font-weight:400;font-size:18px}
+.chain2 .bx.code{box-shadow:3px 3px 0 var(--brick);background:#fbeee8}
+.chain2 .bx.slow{border-style:dashed}
+.chain2 .ar{color:var(--mustard);font-size:22px}
+.on.chain2 .bx{animation:pop .4s ease-out both;animation-delay:calc(var(--i) * 140ms + 200ms)}
+.chain2 .clock{margin-left:auto;font-family:var(--f-hand);font-size:28px;white-space:nowrap}
+.chain2 .clock.bad{color:var(--brick)} .chain2 .clock.good{color:var(--sage)}
+.chain2 .ladder{position:absolute;left:70px;right:70px;top:505px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.chain2 .rung{background:#eceae3;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.3;color:#3d4757}
+.chain2 .rung b{display:block;font-family:var(--f-display);font-weight:400;font-size:19px;color:var(--ink)}
+.chain2 .rung.dep{background:var(--ink);color:var(--on-ink-muted)}
+.chain2 .rung.dep b{color:var(--mustard)}
+
+/* bugs (6, two columns) */
+.bugs6{position:absolute;left:70px;right:70px;top:170px;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.bugs6 .bug{grid-template-columns:1fr 1.1fr}
+
+/* evaluation */
+.eval .card{top:170px;width:350px;height:330px}
+.eval .card .tag{position:absolute;right:16px;top:16px}
+.eval .hyp{position:absolute;left:70px;right:70px;top:540px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.eval .h{background:#fff;border:1.5px solid #c5d6cc;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.3}
+.eval .h b{color:var(--brick);font-family:var(--f-display);font-weight:400;font-size:18px;margin-right:4px}
+
+/* limits */
+.lim .card{top:170px;width:550px;height:450px}
+.lim .card ul{font-size:17px}
+.lim .card.dark ul{color:var(--on-ink)}
+.lim .card.dark h3{color:var(--mustard)}
+.lim .card:not(.dark) h3{color:var(--brick)}
+
+
+/* RQ2 results */
+.rq2 .tbl{position:absolute;left:70px;top:175px;width:590px;border-collapse:separate;border-spacing:0;background:#fff;border:1.5px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--sage);overflow:hidden;font-size:17px}
+.rq2 .tbl th{background:var(--ink);color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:12px 14px;font-weight:700}
+.rq2 .tbl td{padding:13px 12px;border-top:1px solid var(--line);white-space:nowrap}
+.rq2 .tbl td:first-child{font-weight:700}
+.rq2 .tbl tr.best td{background:#e6efe9}
+.rq2 .tbl .bar{display:inline-block;height:10px;border-radius:5px;background:var(--sage);vertical-align:middle;margin-right:8px}
+.rq2 .tbl .bar.r{background:var(--brick)}
+.rq2 .tk{position:absolute;left:690px;width:520px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:12px 16px;box-shadow:4px 4px 0 var(--sage)}
+.rq2 .tk.b{box-shadow:4px 4px 0 var(--brick)} .rq2 .tk.m{box-shadow:4px 4px 0 var(--mustard)}
+.rq2 .tk h4{margin:0 0 3px;font-family:var(--f-display);font-weight:400;font-size:21px}
+.rq2 .tk p{margin:0;font-size:15.5px;line-height:1.38;color:#3d4757}
+.rq2 .hd h2{font-size:38px;white-space:nowrap}
+.rq2 .tks{position:absolute;left:690px;top:160px;width:520px;display:flex;flex-direction:column;gap:13px}
+.rq2 .tks .tk{position:static;left:auto;width:auto}
+.rq2 .tk .vd{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:2px 10px;margin:2px 0 6px}
+.rq2 .tk .vd.ok{background:#e6efe9;color:#2f6a4f} .rq2 .tk .vd.q{background:#fbe9e3;color:#a4452a}
+
+.rq2 .foot{position:absolute;left:70px;right:70px;bottom:40px;font-size:13.5px;color:var(--muted);line-height:1.4}
+@media (prefers-reduced-motion: reduce){
+  .on .pop,.on.start .md,.on.start .md .rib,.on.chain2 .bx{animation:none;opacity:1}
+  .on.sess .tick path{animation:none;stroke-dashoffset:0}
+  .chain2 .bx,.start .md .rib,.pop{opacity:1}
+}
+/* sizing tweaks after QA */
+.prob .card{height:270px} .prob .take{top:500px!important}
+.lit .card{height:370px} .lit .card ul{font-size:16.5px}
+.sess .card{height:270px} .sess .card p{font-size:17px} .sess .notebook{top:500px}
+.eval .card{height:300px} .eval .card ul{font-size:16.5px} .eval .hyp{top:520px} .eval .h{font-size:15px;padding:14px}
+.lim .card{height:430px} .lim .card ul{font-size:19.5px;line-height:1.5}
+.bugs6{top:175px;gap:24px 30px} .bugs6 .bug{padding:18px 20px} .bugs6 .bug .was{font-size:18px} .bugs6 .bug .fix{font-size:16px}
+.hcp .did{min-height:130px;font-size:16px} .hcp .more{min-height:110px;font-size:15.5px}
+.start .md{height:190px} .start .md .e{font-size:36px}
+</style>
+<div class="viewport">
+<div class="stage" id="stage" aria-roledescription="presentation">
+
+  <!-- 1 COVER -->
+  <section class="slide on cover" id="s1" aria-label="Slide 1: cover">
+    <div class="svgfill"><svg class="scene" data-scene="hallway" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs></defs><rect width="1600" height="1000" fill="#f3ede3"/><rect y="620" width="1600" height="230" fill="#e9dcc8"/><rect x="30" y="650" width="180" height="170" rx="6" fill="none" stroke="#d6c5ab" stroke-width="5"/><rect x="250" y="650" width="180" height="170" rx="6" fill="none" stroke="#d6c5ab" stroke-width="5"/><rect x="470" y="650" width="180" height="170" rx="6" fill="none" stroke="#d6c5ab" stroke-width="5"/><rect x="690" y="650" width="180" height="170" rx="6" fill="none" stroke="#d6c5ab" stroke-width="5"/><rect x="910" y="650" width="180" height="170" rx="6" fill="none" stroke="#d6c5ab" stroke-width="5"/><rect x="1130" y="650" width="180" height="170" rx="6" fill="none" stroke="#d6c5ab" stroke-width="5"/><rect x="1350" y="650" width="180" height="170" rx="6" fill="none" stroke="#d6c5ab" stroke-width="5"/><rect x="1570" y="650" width="180" height="170" rx="6" fill="none" stroke="#d6c5ab" stroke-width="5"/><rect y="612" width="1600" height="14" fill="#cdb593"/><rect y="850" width="1600" height="150" fill="#c99f73"/><line x1="0" y1="880" x2="1600" y2="880" stroke="#b48a60" stroke-width="3"/><line x1="0" y1="910" x2="1600" y2="910" stroke="#b48a60" stroke-width="3"/><line x1="0" y1="940" x2="1600" y2="940" stroke="#b48a60" stroke-width="3"/><line x1="0" y1="970" x2="1600" y2="970" stroke="#b48a60" stroke-width="3"/><line x1="60" y1="850" x2="60" y2="880" stroke="#b48a60" stroke-width="3"/><line x1="230" y1="880" x2="230" y2="910" stroke="#b48a60" stroke-width="3"/><line x1="400" y1="910" x2="400" y2="940" stroke="#b48a60" stroke-width="3"/><line x1="570" y1="940" x2="570" y2="970" stroke="#b48a60" stroke-width="3"/><line x1="740" y1="850" x2="740" y2="880" stroke="#b48a60" stroke-width="3"/><line x1="910" y1="880" x2="910" y2="910" stroke="#b48a60" stroke-width="3"/><line x1="1080" y1="910" x2="1080" y2="940" stroke="#b48a60" stroke-width="3"/><line x1="1250" y1="940" x2="1250" y2="970" stroke="#b48a60" stroke-width="3"/><line x1="1420" y1="850" x2="1420" y2="880" stroke="#b48a60" stroke-width="3"/><line x1="1590" y1="880" x2="1590" y2="910" stroke="#b48a60" stroke-width="3"/><rect x="300" y="900" width="1000" height="70" rx="6" fill="#4f7a68" opacity=".85"/><rect x="320" y="915" width="960" height="40" rx="4" fill="none" stroke="#e8d9a8" stroke-width="4" stroke-dasharray="18 10"/><line x1="300" y1="0" x2="300" y2="70" stroke="#7d6a55" stroke-width="4"/><path d="M255 115 q45 -60 90 0z" fill="#4f7a68"/><ellipse cx="300" cy="118" rx="22" ry="8" fill="#ffe7a3"/><ellipse cx="300" cy="180" rx="120" ry="60" fill="#ffe7a3" opacity=".18"/><line x1="800" y1="0" x2="800" y2="70" stroke="#7d6a55" stroke-width="4"/><path d="M755 115 q45 -60 90 0z" fill="#4f7a68"/><ellipse cx="800" cy="118" rx="22" ry="8" fill="#ffe7a3"/><ellipse cx="800" cy="180" rx="120" ry="60" fill="#ffe7a3" opacity=".18"/><line x1="1300" y1="0" x2="1300" y2="70" stroke="#7d6a55" stroke-width="4"/><path d="M1255 115 q45 -60 90 0z" fill="#4f7a68"/><ellipse cx="1300" cy="118" rx="22" ry="8" fill="#ffe7a3"/><ellipse cx="1300" cy="180" rx="120" ry="60" fill="#ffe7a3" opacity=".18"/><rect x="120" y="230" width="150" height="110" rx="4" fill="#dfeae3" stroke="#a07a55" stroke-width="10"/><rect x="560" y="230" width="120" height="150" rx="4" fill="#f3dfc6" stroke="#a07a55" stroke-width="10"/><rect x="980" y="230" width="160" height="110" rx="4" fill="#dce6f2" stroke="#a07a55" stroke-width="10"/><rect x="1380" y="230" width="120" height="140" rx="4" fill="#efd9d3" stroke="#a07a55" stroke-width="10"/><path d="M135 320 l40 -50 30 30 25 -20 25 40z" fill="#7c9a6b"/><circle cx="235" cy="260" r="12" fill="#f2c14e"/><circle cx="620" cy="300" r="34" fill="#c4583f" opacity=".7"/><rect x="590" y="330" width="60" height="30" fill="#4f7a68" opacity=".6"/><path d="M995 320 q40 -60 80 -10 q30 -40 50 10" stroke="#3e6c8f" stroke-width="8" fill="none"/><rect x="1400" y="250" width="80" height="100" fill="#c89a1e" opacity=".5"/><rect x="20" y="760" width="70" height="90" rx="8" fill="#c9805e"/><ellipse cx="40" cy="700" rx="18" ry="60" fill="#5d9a6b" transform="rotate(-20 40 700)"/><ellipse cx="70" cy="690" rx="18" ry="66" fill="#6fae7c" transform="rotate(15 70 690)"/><rect x="1510" y="760" width="70" height="90" rx="8" fill="#c9805e"/><ellipse cx="1530" cy="700" rx="18" ry="60" fill="#5d9a6b" transform="rotate(-20 1530 700)"/><ellipse cx="1560" cy="690" rx="18" ry="66" fill="#6fae7c" transform="rotate(15 1560 690)"/></svg></div>
+    <div class="veil"></div>
+    <div class="titlebox">
+      <div class="eyebrow" style="color:var(--sage)">Prompt Engineering · Final presentation</div>
+      <h1 style="margin-top:10px">Explain It<br>to <em>Grandma</em></h1>
+      <p class="sub">How do you explain a topic like AI to someone who knows nothing about it?</p>
+    </div>
+    <div class="speech">“So what <em>is</em> this AI everyone talks about?”<small>Grandma Rosa, 78</small></div>
+    <a class="qr" href="demo.mp4" id="qrdemo" aria-label="Play a one-minute demo of the app (scan the code to open the app)"><svg width="100%" height="100%" shape-rendering="crispEdges" version="1.1" viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg"><path fill="#1f2633" d="M0,0H1V1H0zM1,0H2V1H1zM2,0H3V1H2zM3,0H4V1H3zM4,0H5V1H4zM5,0H6V1H5zM6,0H7V1H6zM8,0H9V1H8zM9,0H10V1H9zM10,0H11V1H10zM11,0H12V1H11zM13,0H14V1H13zM15,0H16V1H15zM16,0H17V1H16zM22,0H23V1H22zM23,0H24V1H23zM24,0H25V1H24zM25,0H26V1H25zM26,0H27V1H26zM27,0H28V1H27zM28,0H29V1H28zM0,1H1V2H0zM6,1H7V2H6zM11,1H12V2H11zM12,1H13V2H12zM13,1H14V2H13zM14,1H15V2H14zM17,1H18V2H17zM19,1H20V2H19zM22,1H23V2H22zM28,1H29V2H28zM0,2H1V3H0zM2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM6,2H7V3H6zM10,2H11V3H10zM12,2H13V3H12zM15,2H16V3H15zM16,2H17V3H16zM17,2H18V3H17zM18,2H19V3H18zM20,2H21V3H20zM22,2H23V3H22zM24,2H25V3H24zM25,2H26V3H25zM26,2H27V3H26zM28,2H29V3H28zM0,3H1V4H0zM2,3H3V4H2zM3,3H4V4H3zM4,3H5V4H4zM6,3H7V4H6zM8,3H9V4H8zM10,3H11V4H10zM13,3H14V4H13zM15,3H16V4H15zM18,3H19V4H18zM19,3H20V4H19zM22,3H23V4H22zM24,3H25V4H24zM25,3H26V4H25zM26,3H27V4H26zM28,3H29V4H28zM0,4H1V5H0zM2,4H3V5H2zM3,4H4V5H3zM4,4H5V5H4zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM14,4H15V5H14zM15,4H16V5H15zM16,4H17V5H16zM18,4H19V5H18zM20,4H21V5H20zM22,4H23V5H22zM24,4H25V5H24zM25,4H26V5H25zM26,4H27V5H26zM28,4H29V5H28zM0,5H1V6H0zM6,5H7V6H6zM8,5H9V6H8zM9,5H10V6H9zM10,5H11V6H10zM12,5H13V6H12zM16,5H17V6H16zM19,5H20V6H19zM22,5H23V6H22zM28,5H29V6H28zM0,6H1V7H0zM1,6H2V7H1zM2,6H3V7H2zM3,6H4V7H3zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM16,6H17V7H16zM18,6H19V7H18zM20,6H21V7H20zM22,6H23V7H22zM23,6H24V7H23zM24,6H25V7H24zM25,6H26V7H25zM26,6H27V7H26zM27,6H28V7H27zM28,6H29V7H28zM8,7H9V8H8zM10,7H11V8H10zM14,7H15V8H14zM15,7H16V8H15zM16,7H17V8H16zM17,7H18V8H17zM18,7H19V8H18zM0,8H1V9H0zM4,8H5V9H4zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM9,8H10V9H9zM10,8H11V9H10zM11,8H12V9H11zM12,8H13V9H12zM13,8H14V9H13zM14,8H15V9H14zM17,8H18V9H17zM19,8H20V9H19zM20,8H21V9H20zM21,8H22V9H21zM22,8H23V9H22zM23,8H24V9H23zM24,8H25V9H24zM25,8H26V9H25zM28,8H29V9H28zM4,9H5V10H4zM9,9H10V10H9zM12,9H13V10H12zM14,9H15V10H14zM15,9H16V10H15zM16,9H17V10H16zM17,9H18V10H17zM18,9H19V10H18zM22,9H23V10H22zM23,9H24V10H23zM24,9H25V10H24zM25,9H26V10H25zM26,9H27V10H26zM27,9H28V10H27zM28,9H29V10H28zM2,10H3V11H2zM3,10H4V11H3zM6,10H7V11H6zM8,10H9V11H8zM11,10H12V11H11zM12,10H13V11H12zM13,10H14V11H13zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM17,10H18V11H17zM18,10H19V11H18zM20,10H21V11H20zM21,10H22V11H21zM24,10H25V11H24zM28,10H29V11H28zM0,11H1V12H0zM1,11H2V12H1zM2,11H3V12H2zM5,11H6V12H5zM8,11H9V12H8zM9,11H10V12H9zM11,11H12V12H11zM13,11H14V12H13zM17,11H18V12H17zM20,11H21V12H20zM21,11H22V12H21zM22,11H23V12H22zM23,11H24V12H23zM25,11H26V12H25zM27,11H28V12H27zM28,11H29V12H28zM0,12H1V13H0zM1,12H2V13H1zM4,12H5V13H4zM5,12H6V13H5zM6,12H7V13H6zM7,12H8V13H7zM8,12H9V13H8zM9,12H10V13H9zM10,12H11V13H10zM12,12H13V13H12zM13,12H14V13H13zM15,12H16V13H15zM17,12H18V13H17zM20,12H21V13H20zM27,12H28V13H27zM0,13H1V14H0zM1,13H2V14H1zM2,13H3V14H2zM7,13H8V14H7zM8,13H9V14H8zM9,13H10V14H9zM10,13H11V14H10zM13,13H14V14H13zM14,13H15V14H14zM15,13H16V14H15zM17,13H18V14H17zM18,13H19V14H18zM22,13H23V14H22zM23,13H24V14H23zM24,13H25V14H24zM25,13H26V14H25zM26,13H27V14H26zM27,13H28V14H27zM28,13H29V14H28zM0,14H1V15H0zM2,14H3V15H2zM4,14H5V15H4zM6,14H7V15H6zM9,14H10V15H9zM11,14H12V15H11zM15,14H16V15H15zM16,14H17V15H16zM17,14H18V15H17zM18,14H19V15H18zM25,14H26V15H25zM26,14H27V15H26zM28,14H29V15H28zM0,15H1V16H0zM2,15H3V16H2zM5,15H6V16H5zM11,15H12V16H11zM14,15H15V16H14zM15,15H16V16H15zM17,15H18V16H17zM20,15H21V16H20zM22,15H23V16H22zM23,15H24V16H23zM27,15H28V16H27zM28,15H29V16H28zM0,16H1V17H0zM3,16H4V17H3zM6,16H7V17H6zM7,16H8V17H7zM9,16H10V17H9zM10,16H11V17H10zM13,16H14V17H13zM14,16H15V17H14zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM19,16H20V17H19zM20,16H21V17H20zM21,16H22V17H21zM27,16H28V17H27zM0,17H1V18H0zM4,17H5V18H4zM9,17H10V18H9zM10,17H11V18H10zM11,17H12V18H11zM12,17H13V18H12zM15,17H16V18H15zM17,17H18V18H17zM18,17H19V18H18zM22,17H23V18H22zM23,17H24V18H23zM24,17H25V18H24zM25,17H26V18H25zM27,17H28V18H27zM28,17H29V18H28zM4,18H5V19H4zM5,18H6V19H5zM6,18H7V19H6zM7,18H8V19H7zM11,18H12V19H11zM12,18H13V19H12zM13,18H14V19H13zM14,18H15V19H14zM15,18H16V19H15zM16,18H17V19H16zM18,18H19V19H18zM22,18H23V19H22zM26,18H27V19H26zM28,18H29V19H28zM2,19H3V20H2zM3,19H4V20H3zM9,19H10V20H9zM11,19H12V20H11zM12,19H13V20H12zM13,19H14V20H13zM15,19H16V20H15zM17,19H18V20H17zM19,19H20V20H19zM20,19H21V20H20zM27,19H28V20H27zM28,19H29V20H28zM0,20H1V21H0zM1,20H2V21H1zM2,20H3V21H2zM5,20H6V21H5zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM10,20H11V21H10zM12,20H13V21H12zM13,20H14V21H13zM16,20H17V21H16zM17,20H18V21H17zM20,20H21V21H20zM21,20H22V21H21zM22,20H23V21H22zM23,20H24V21H23zM24,20H25V21H24zM25,20H26V21H25zM28,20H29V21H28zM8,21H9V22H8zM9,21H10V22H9zM10,21H11V22H10zM13,21H14V22H13zM14,21H15V22H14zM15,21H16V22H15zM18,21H19V22H18zM19,21H20V22H19zM20,21H21V22H20zM24,21H25V22H24zM28,21H29V22H28zM0,22H1V23H0zM1,22H2V23H1zM2,22H3V23H2zM3,22H4V23H3zM4,22H5V23H4zM5,22H6V23H5zM6,22H7V23H6zM8,22H9V23H8zM10,22H11V23H10zM11,22H12V23H11zM12,22H13V23H12zM15,22H16V23H15zM19,22H20V23H19zM20,22H21V23H20zM22,22H23V23H22zM24,22H25V23H24zM25,22H26V23H25zM26,22H27V23H26zM28,22H29V23H28zM0,23H1V24H0zM6,23H7V24H6zM9,23H10V24H9zM10,23H11V24H10zM14,23H15V24H14zM15,23H16V24H15zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM24,23H25V24H24zM27,23H28V24H27zM0,24H1V25H0zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM6,24H7V25H6zM8,24H9V25H8zM13,24H14V25H13zM14,24H15V25H14zM17,24H18V25H17zM19,24H20V25H19zM20,24H21V25H20zM21,24H22V25H21zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24zM25,24H26V25H25zM27,24H28V25H27zM0,25H1V26H0zM2,25H3V26H2zM3,25H4V26H3zM4,25H5V26H4zM6,25H7V26H6zM15,25H16V26H15zM16,25H17V26H16zM18,25H19V26H18zM20,25H21V26H20zM21,25H22V26H21zM28,25H29V26H28zM0,26H1V27H0zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM6,26H7V27H6zM9,26H10V27H9zM11,26H12V27H11zM12,26H13V27H12zM13,26H14V27H13zM15,26H16V27H15zM17,26H18V27H17zM25,26H26V27H25zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM0,27H1V28H0zM6,27H7V28H6zM9,27H10V28H9zM10,27H11V28H10zM11,27H12V28H11zM14,27H15V28H14zM16,27H17V28H16zM17,27H18V28H17zM18,27H19V28H18zM20,27H21V28H20zM21,27H22V28H21zM22,27H23V28H22zM23,27H24V28H23zM25,27H26V28H25zM27,27H28V28H27zM28,27H29V28H28zM0,28H1V29H0zM1,28H2V29H1zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM8,28H9V29H8zM11,28H12V29H11zM12,28H13V29H12zM16,28H17V29H16zM17,28H18V29H17zM20,28H21V29H20zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM27,28H28V29H27z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg><span>scan &amp; teach!</span></a>
+    <div class="topicchip"><span>TOPIC</span><i>What is artificial intelligence? &nbsp;▾</i><span style="margin-left:14px">PICK A DOOR — WHO DO YOU WANT TO TEACH?</span></div>
+    <div class="doors" id="doors"></div>
+    <a class="live" href="https://teach-grandma-well.base44.app/" target="_blank" rel="noopener"><span class="pulse"></span><b>TRY IT LIVE</b>teach-grandma-well.base44.app</a>
+    <div class="meta"><span>Artem Batyr · Daria Chaiun · Zhenya Tacheva · Biniam Gebreyohannes</span><span>BFH · MSc Digital Business Administration</span></div>
+  </section>
+
+  <!-- 2 PROBLEM -->
+  <section class="slide paper prob" id="s2" aria-label="Slide 2: the problem">
+    <div class="hd"><div class="eyebrow">The problem</div><h2>We think we understand – until we explain</h2></div>
+    <div class="card pop" style="left:70px;--i:0"><div class="big-emo">🧠</div><h3>We think we understand</h3><p>Re-reading feels like understanding. The gap only shows when someone asks “but how does it work?”</p><cite>Rozenblit &amp; Keil 2002</cite></div>
+    <div class="card b pop" style="left:465px;--i:1"><div class="big-emo">🩼</div><h3>AI as a crutch</h3><p>With an unrestricted GPT-4 tutor, students did better while practising – but worse in the exam without AI.</p><cite>Bastani et al. 2025</cite></div>
+    <div class="card m pop" style="left:860px;--i:2"><div class="big-emo">📉</div><h3>AI tutors ≠ learning</h3><p>A semester-long AI tutor in a university course had no measurable effect on interest, engagement or grades.</p><cite>Thoeni &amp; Fryer 2025</cite></div>
+    <div class="take pop" style="--i:4">The benefit of AI depends on how the interaction is designed – not only on the model.</div>
+  </section>
+
+  <!-- 3 IDEA -->
+  <section class="slide idea" id="s3" aria-label="Slide 3: the idea">
+    <div class="bgscene"><svg class="scene" data-scene="kitchen" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><pattern id="k-tile-s3" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#f4e4cc"/><rect width="40" height="40" fill="#e7cfad"/><rect x="40" y="40" width="40" height="40" fill="#e7cfad"/></pattern><pattern id="k-ging-s3" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#f1b9ab"/><rect width="12" height="24" fill="#e29684" opacity=".6"/><rect width="24" height="12" fill="#e29684" opacity=".6"/></pattern></defs><rect width="1600" height="1000" fill="#f8eedf"/><rect y="560" width="1600" height="440" fill="url(#k-tile-s3)"/><rect x="1060" y="110" width="380" height="320" rx="6" fill="#bfe0ec" stroke="#b98d63" stroke-width="18"/><line x1="1250" y1="110" x2="1250" y2="430" stroke="#b98d63" stroke-width="10"/><line x1="1060" y1="270" x2="1440" y2="270" stroke="#b98d63" stroke-width="10"/><circle cx="1360" cy="190" r="34" fill="#ffe7a3"/><path d="M1030 90 H1180 C1150 220 1120 330 1150 450 H1030Z" fill="url(#k-ging-s3)"/><path d="M1470 90 H1320 C1350 220 1380 330 1350 450 H1470Z" fill="url(#k-ging-s3)"/><rect x="1010" y="78" width="480" height="16" rx="8" fill="#9c7350"/><rect x="120" y="250" width="460" height="18" rx="4" fill="#a8774d"/><rect x="150" y="170" width="70" height="80" rx="12" fill="#d9e6d0" stroke="#9fb58f" stroke-width="4"/><rect x="145" y="160" width="80" height="16" rx="5" fill="#c4583f"/><rect x="250" y="190" width="60" height="60" rx="10" fill="#f3d9a4" stroke="#d1ad6a" stroke-width="4"/><rect x="245" y="180" width="70" height="14" rx="5" fill="#4f7a68"/><rect x="340" y="150" width="80" height="100" rx="14" fill="#f6e7e1" stroke="#d7a99a" stroke-width="4"/><rect x="335" y="140" width="90" height="16" rx="5" fill="#c4583f"/><path d="M460 250 q10 -60 50 -60 q40 0 50 60z" fill="#7c9a6b"/><line x1="680" y1="90" x2="900" y2="90" stroke="#8d6748" stroke-width="8"/><path d="M720 90 v90 m-18 0 a18 26 0 1 0 36 0 a18 26 0 1 0 -36 0" stroke="#8d6748" stroke-width="7" fill="none"/><path d="M800 90 v110" stroke="#8d6748" stroke-width="7"/><circle cx="800" cy="220" r="22" fill="#8d6748"/><path d="M870 90 v80 l-14 50 h28 l-14 -50" stroke="#8d6748" stroke-width="7" fill="#c9a27a"/><rect y="640" width="1600" height="34" fill="#b98d63"/><rect y="674" width="1600" height="326" fill="#ead2b0"/><rect x="40" y="704" width="300" height="250" rx="10" fill="none" stroke="#d2b28a" stroke-width="6"/><circle cx="310" cy="830" r="9" fill="#b98d63"/><rect x="380" y="704" width="300" height="250" rx="10" fill="none" stroke="#d2b28a" stroke-width="6"/><circle cx="650" cy="830" r="9" fill="#b98d63"/><rect x="720" y="704" width="300" height="250" rx="10" fill="none" stroke="#d2b28a" stroke-width="6"/><circle cx="990" cy="830" r="9" fill="#b98d63"/><rect x="1060" y="704" width="300" height="250" rx="10" fill="none" stroke="#d2b28a" stroke-width="6"/><circle cx="1330" cy="830" r="9" fill="#b98d63"/><rect x="1400" y="704" width="300" height="250" rx="10" fill="none" stroke="#d2b28a" stroke-width="6"/><circle cx="1670" cy="830" r="9" fill="#b98d63"/><ellipse cx="300" cy="590" rx="90" ry="60" fill="#5f8f7c"/><path d="M220 570 q-60 -10 -70 40" stroke="#5f8f7c" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M380 580 q50 10 40 -40" stroke="#5f8f7c" stroke-width="14" fill="none" stroke-linecap="round"/><rect x="270" y="520" width="60" height="16" rx="8" fill="#4a7564"/><path d="M560 640 v-70 h120 v70" fill="#f7f1e6" stroke="#d2b28a" stroke-width="5"/><path d="M600 545 q20 -30 40 0" stroke="#d2b28a" stroke-width="5" fill="none"/></svg></div><div class="bgveil"></div>
+    <div class="left">
+      <div class="eyebrow" style="color:var(--brick)">Our idea</div>
+      <h2 style="margin-top:10px"><s>Ask the AI.</s><br>Teach the AI.</h2>
+      <p class="lede">You explain an AI topic to a curious listener. They ask one naive question at a time, never give the answer, and take notes on what they understood.</p>
+      <div class="rq"><b>Research question</b><p>RQ1: How can an LLM-based listener be designed so that students explain AI concepts in their own words, notice gaps and are not given the answers?<br><span style="font-size:.85em;opacity:.9">RQ2: Which prompting strategy detects gaps best without giving the answer away?</span></p></div>
+    </div>
+    <div class="phone" aria-label="Example conversation">
+      <div class="bar">👵 Grandma Rosa · kitchen <button class="say" id="playchat"><span class="ico">▶</span>Play</button><span>topic: privacy</span></div>
+      <div class="chat">
+        <div class="msg p" style="--d:200">Oh, how lovely that you came by, dear! Everyone talks about chatbots and privacy. What is that, in plain words?</div>
+        <div class="msg me" style="--d:900">What you type goes to the provider’s servers.</div>
+        <div class="msg p" style="--d:1600">Like a letter at the post office? Does somebody keep a copy, dear?</div>
+        <div class="msg tip" style="--d:2400"><b>💡 Hint · only you can see this</b>Think about what happens to the text after you press Enter.</div>
+        <div class="msg me" style="--d:3100">Depending on the settings it can be stored or used for training, so no private data without permission.</div>
+      </div>
+      <div class="meter"><span>Grandma Rosa’s notebook</span><i class="fill" style="--d:1000"></i><i class="fill" style="--d:3300"></i><i class="fill" style="--d:3500"></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- 4 LITERATURE -->
+  <section class="slide paper lit" id="s4" aria-label="Slide 4: literature">
+    <div class="hd sage"><div class="eyebrow">Background</div><h2>What the literature tells us</h2></div>
+    <div class="card pop" style="left:70px;--i:0"><div class="big-emo">🧑‍🏫</div><h3>Teaching helps</h3><ul><li>Preparing to teach <i>g</i> = 0.35, teaching <i>g</i> = 0.56 <cite style="display:inline">(Kobayashi 2019)</cite></li><li>The tutee’s questions trigger knowledge-building <cite style="display:inline">(Roscoe &amp; Chi 2007)</cite></li></ul></div>
+    <div class="card pop" style="left:357px;--i:1"><div class="big-emo">🩼</div><h3>Answering AI</h3><ul><li>Better while practising, worse in the exam <cite style="display:inline">(Bastani 2025)</cite></li><li>Better essays, no more learning <cite style="display:inline">(Fan 2025)</cite></li><li>Design makes the difference <cite style="display:inline">(Kestin 2025)</cite></li></ul></div>
+    <div class="card pop" style="left:644px;--i:2"><div class="big-emo">📺</div><h3>Content platforms</h3><ul><li>Big learning platforms explain very well – but the learner mostly watches video lessons <cite style="display:inline">(Madzharov 2023)</cite></li><li>Resources alone are not used <cite style="display:inline">(Cabello 2019)</cite></li></ul></div>
+    <div class="card b pop" style="left:931px;--i:3"><div class="big-emo">🤖</div><h3>Teachable agents</h3><ul><li>Betty’s Brain: weaker students struggle <cite style="display:inline">(Biswas 2016)</cite></li><li>LLM tutees are “too smart” <cite style="display:inline">(Jin 2024; Chen 2024)</cite></li><li><b>Gap:</b> AI topics, many listeners, expert checklist</li></ul></div>
+  </section>
+
+  <!-- 5 HCP -->
+  <section class="slide paper hcp" id="s5" aria-label="Slide 5: human-centered prompting">
+    <div class="hd"><div class="eyebrow">Approach</div><h2>Human-centered prompting – what we did</h2></div>
+    <div class="note">No interviews – our decision. Literature, an in-app survey and feedback (pilot with 7 students), and a plan for the next phase.</div>
+    <div class="cols">
+      <div class="col pop" style="--i:0"><div class="num">1</div><div class="name">Problem</div><div class="did">Literature + in-app survey</div><div class="more">6–8 student interviews</div></div>
+      <div class="col pop" style="--i:1"><div class="num">2</div><div class="name">Solution</div><div class="did">Checklists for 30 topics + gold standard (55 explanations, κ = 0.90)</div><div class="more">Lecturer review of the checklists</div></div>
+      <div class="col pop" style="--i:2"><div class="num">3</div><div class="name">Prompts</div><div class="did">P1–P5-S as JSON with Claude; 5 strategies compared</div><div class="more">Fixed models, several runs</div></div>
+      <div class="col pop" style="--i:3"><div class="num">4</div><div class="name">Evaluation</div><div class="did">Pilot (7 students) + 275 replies vs. gold standard</div><div class="more">Control group, quiz a week later</div></div>
+      <div class="col pop" style="--i:4"><div class="num">5</div><div class="name">Iteration</div><div class="did">Fixes from tests + pilot logs</div><div class="more">Fixes from measured errors</div></div>
+      <div class="col pop" style="--i:5"><div class="num">6</div><div class="name">Prototype</div><div class="did">Public Base44 app</div><div class="more">User study</div></div>
+    </div>
+    <div class="legend"><i style="background:#fff;border:1.5px solid var(--ink);margin-left:0"></i>what we did <i style="background:#eceae3;border:1.5px dashed #9aa3ad"></i>next phase of the project</div>
+  </section>
+
+  <!-- 8 SESSION -->
+  <section class="slide paper sess" id="s8" aria-label="Slide 8: one session">
+    <div class="hd sage"><div class="eyebrow">The prototype</div><h2>One session: Prepare → Teach → Check</h2></div>
+    <div class="card pop" style="left:70px;--i:0"><div class="big-emo">📖</div><h3>1 · Prepare</h3><p>A short primer, an everyday comparison, key terms and five tips for explaining it well.</p></div>
+    <div class="card b pop" style="left:465px;--i:1"><div class="big-emo">💬</div><h3>2 · Teach</h3><p>The listener names the topic, asks one naive question per turn and brings you back if you drift off. Max. two hints – only you see them.</p></div>
+    <div class="card m pop" style="left:860px;--i:2"><div class="big-emo">✅</div><h3>3 · Check</h3><p>The listener’s notes, a 3-question quiz with your score, the model explanation – then optional anonymous feedback.</p></div>
+    <div class="notebook pop" style="--i:3">
+      <span class="t">Grandma’s notebook</span>
+      <span class="idea-l"><svg class="tick" viewBox="0 0 26 26" style="--i:0"><path d="M4 14 l6 6 l12 -14"/></svg>trained on lots of text</span>
+      <span class="idea-l"><svg class="tick" viewBox="0 0 26 26" style="--i:1"><path d="M4 14 l6 6 l12 -14"/></svg>guesses the next word</span>
+      <span class="idea-l"><svg class="tick" viewBox="0 0 26 26" style="--i:2"><path d="M4 14 l6 6 l12 -14"/></svg>can sound right but be wrong</span>
+      <span class="count2">3 of 4 ideas explained</span>
+    </div>
+  </section>
+
+  <!-- 10 TECH -->
+  <section class="slide tech" id="s10" aria-label="Slide 10: how it is built">
+    <div class="grid"></div>
+    <div class="head"><div><div class="eyebrow">Under the hood</div><h2 style="margin-top:8px">How it’s built</h2></div></div>
+    <div class="stack">
+      <div class="layer" style="--i:0"><div class="badge" style="background:#e9f0ff;color:#1f4f9a">UI</div>
+        <div><h3>Frontend<small>Base44</small></h3><p>Start page, rooms, chat, notes, quiz and settings – generated in Base44.</p></div></div>
+      <div class="pipe" style="top:120px"></div>
+      <div class="layer" style="--i:1"><div class="badge" style="background:#dfeae3;color:#24463a">DB<br>+ API</div>
+        <div><h3>Backend<small>Base44 managed</small></h3><p>Database for topics, personas, sessions, translations, feedback + <code>InvokeLLM</code> and <code>SendEmail</code>.</p></div></div>
+      <div class="pipe" style="top:258px"></div>
+      <div class="layer" style="--i:2"><div class="badge" style="background:#fdf1d2;color:#7a5a08">LLM</div>
+        <div><h3>Language model<small>Base44 default (automatic)</small></h3><p>Via <code>InvokeLLM</code> with a <code>response_json_schema</code> – 10 prompts, the app always gets clean JSON back.</p></div></div>
+    </div>
+    <div class="json" aria-label="Example output of one conversation turn">
+      <div class="tabs"><span class="on">turn.json</span><span>notes.json</span><span>feedback.json</span></div>
+      <pre id="jsonOut"></pre>
+    </div>
+    <div class="how">
+      <div class="step" style="--i:0"><span class="claude">Claude</span><b>① Write as JSON</b><span>rules, examples, schema, test cases</span></div>
+      <div class="step" style="--i:1"><span class="claude">Base44</span><b>② Paste into builder</b><span>Base44 generates app + backend</span></div>
+      <div class="step" style="--i:2"><span class="claude">Team</span><b>③ Test cases</b><span>e.g. an off-topic answer</span></div>
+      <div class="step" style="--i:3"><span class="claude">Claude</span><b>④ Fix &amp; version</b><span>new JSON, same idea</span></div>
+    </div>
+  </section>
+
+  <!-- 11 THREE CALLS PER TURN -->
+  <section class="slide paper chain2" id="s11" aria-label="Slide 11: three calls per turn">
+    <div class="hd"><div class="eyebrow">Prompt engineering</div><h2>Three calls per turn, each with one job</h2></div>
+    <div class="lane" style="top:185px">
+      <div class="lab">P5 · deployed<small>3 calls per turn</small></div>
+      <div class="bx" style="--i:0"><b>① Analyser</b>hidden: on_topic · covered · missing · wrong · learner_quote</div><span class="ar">→</span>
+      <div class="bx" style="--i:1"><b>② Persona</b>one naive question on the learner’s own words</div><span class="ar">→</span>
+      <div class="bx" style="--i:2"><b>③ AI guard</b>gives away? jargon? off topic? → rewrite</div>
+      <div class="clock good">+ 7 helper prompts ✓</div>
+    </div>
+    <div class="lane" style="top:330px">
+      <div class="lab">P5-S · variant<small>1 call per turn</small></div>
+      <div class="bx slow" style="--i:3"><b>① One structured call</b>analysis + reply in one JSON</div><span class="ar">→</span>
+      <div class="bx code slow" style="--i:4"><b>② Guard in code</b>≤ 2 sentences · one “?” · no key-idea words</div>
+      <div class="clock bad">3× faster – but gives more away</div>
+    </div>
+    <div class="take" style="top:440px;font-size:30px">We kept the chain: a rule cannot see when a question hints at the answer.</div>
+    <div class="ladder">
+      <div class="rung pop" style="--i:0"><b>P1</b>single persona prompt (baseline)</div>
+      <div class="rung pop" style="--i:1"><b>P2</b>+ expert checklist, JSON output</div>
+      <div class="rung pop" style="--i:2"><b>P3</b>two-stage chain: analyser → listener</div>
+      <div class="rung pop" style="--i:3"><b>P4</b>+ examples per listener + LLM guard</div>
+      <div class="rung dep pop" style="--i:4"><b>P5 ★</b>+ on-topic, learner’s words, level rules, 4-check guard</div>
+    </div>
+  </section>
+
+  <!-- 13 EVALUATION -->
+  <section class="slide paper eval" id="s13" aria-label="Slide 13: evaluation">
+    <div class="hd sage"><div class="eyebrow">Evaluation</div><h2>Pilot: what students said and what the logs show</h2></div>
+    <div class="card b pop" style="left:70px;--i:0"><span class="tag done">DONE</span><div class="big-emo">📝</div><h3>Pilot, 20–30 Nov</h3><ul><li>7 students, 7 sessions, 45 explanations</li><li>Overall rating 3.8 / 5</li><li>Voice 4.6 · no answers 4.4 · hints 4.4</li><li>Materials 3.4 · fun 3.4</li></ul></div>
+    <div class="card pop" style="left:465px;--i:1"><span class="tag done">DONE</span><div class="big-emo">🔍</div><h3>What the logs show</h3><ul><li>Same misconception in 27 of 31 turns (5 sessions)</li><li>Only 1 of 7 learners covered all key ideas</li><li>Off-topic and German answers handled well</li><li>Confidence 3.2 → 3.4 (n = 5)</li></ul></div>
+    <div class="card pop" style="left:860px;--i:2"><span class="tag done">DONE</span><div class="big-emo">📋</div><h3>Test set for RQ2</h3><ul><li>55 explanations, labelled by 2 raters</li><li>Agreement κ = 0.90 (key ideas)</li><li>5 prompts × 55 = 275 replies</li><li>AI judge + human check of 20 %</li></ul></div>
+    <div class="hyp">
+      <div class="h pop" style="--i:3;grid-column:span 2;border-color:var(--sage)"><b style="color:var(--sage)">E1 ✓ met</b> No answers given, listener stays in character (4.4 · 4.6)</div>
+      <div class="h pop" style="--i:4;grid-column:span 2"><b>E2 ✗ not met</b> Questions show my gaps: 3.4 of 5 – stuck when learners don’t know</div>
+      <div class="h pop" style="--i:5;grid-column:span 2"><b>E3 ✗ not met</b> All key ideas in own words: only 1 of 7</div>
+    </div>
+  </section>
+
+
+  <!-- RQ2 RESULTS -->
+  <section class="slide paper rq2" id="s13b" aria-label="Slide: RQ2 results">
+    <div class="hd"><div class="eyebrow">RQ2 · Prompt Lab</div><h2>Which prompt finds the gap – without giving the answer?</h2></div>
+    <table class="tbl pop" style="--i:0"><tr><th>Prompt</th><th>Asks about a real gap</th><th>Gives answer away*</th><th>Time</th></tr><tr class=""><td>P1 persona</td><td><span class="bar" style="width:calc(0.7 * 64px"></span>40 %</td><td><span class="bar r" style="width:calc(0.7 * 40px"></span>25 %</td><td>1.3 s</td></tr><tr class=""><td>P2 + checklist</td><td><span class="bar" style="width:calc(0.7 * 90px"></span>56 %</td><td><span class="bar r" style="width:calc(0.7 * 75px"></span>47 %</td><td>1.7 s</td></tr><tr class=""><td>P4 first chain</td><td><span class="bar" style="width:calc(0.7 * 72px"></span>45 %</td><td><span class="bar r" style="width:calc(0.7 * 75px"></span>47 %</td><td>4.2 s</td></tr><tr class="best"><td>P5 deployed ★</td><td><span class="bar" style="width:calc(0.7 * 93px"></span>58 %</td><td><span class="bar r" style="width:calc(0.7 * 46px"></span>29 %</td><td>4.9 s</td></tr><tr class=""><td>P5-S one call</td><td><span class="bar" style="width:calc(0.7 * 75px"></span>47 %</td><td><span class="bar r" style="width:calc(0.7 * 78px"></span>49 %</td><td>1.6 s</td></tr></table>
+    <div class="tks">
+      <div class="tk pop" style="--i:1"><h4>H1 · A checklist helps find real gaps</h4><span class="vd ok">✓ supported in direction (p = .064)</span><p>With the checklist, the question hits a real gap in 56–58 % of turns, without it in 40 %.</p></div>
+      <div class="tk b pop" style="--i:2"><h4>H2 · A separate check stops give-aways</h4><span class="vd q">? depends on the rule</span><p>AI judge: chain 29 % vs. one call 49 %. Human raters disagreed: one as strict as the judge, the other much milder (9 %).</p></div>
+      <div class="tk m pop" style="--i:3"><h4>H3 · One call is faster</h4><span class="vd ok">✓ supported (p &lt; .001)</span><p>One call: 1.6 s, chain: 4.9 s – both find gaps equally well.</p></div>
+    </div>
+    <div class="foot pop" style="--i:4">* rated by an AI judge (model chosen automatically by Base44 – according to Base44, a Google Gemini model) · 55 explanations from the pilot and the team, gold standard by 2 raters · one run each, model chosen automatically by Base44 (2 credits per call; a fixed model costs 10–40) · checked by two human raters on 20 % of the replies.<br>Socratic chatbots, e.g. at FernUni Schweiz, rely on one line in the prompt: “never give the answer”. Our data: a separate check helps only if hints count as answers.</div>
+  </section>
+
+  <!-- 14 LIMITS -->
+  <section class="slide paper lim" id="s14" aria-label="Slide 14: limitations and next steps">
+    <div class="hd"><div class="eyebrow">Discussion</div><h2>Limitations and next steps</h2></div>
+    <div class="card b pop" style="left:70px;--i:0"><h3>Limitations</h3><ul><li>Very small pilot (7 students), no control group</li><li>The listener gets stuck when the learner doesn’t know the answer</li><li>Checklists by the team; AI translations not yet checked</li><li>Ratings and confidence are self-report</li><li>Data goes to Base44 and its AI provider – privacy check needed</li><li>RQ2: one run per prompt, model chosen automatically by Base44</li></ul></div>
+    <div class="card dark pop" style="left:660px;--i:1"><h3>Next steps</h3><ul><li>Repeat RQ2 with fixed models, more runs and one clear rule for “gives the answer away”</li><li>Fix “wrong first”: switch idea or offer a hint after 2 tries</li><li>Users asked for: more material, a process overview, game elements</li><li>Next version: a “Socratic” study buddy you add as a chatbot to your course – customised to its learners’ level, subject and language</li><li>Later: teach vs. re-read study, Moodle integration</li></ul></div>
+  </section>
+
+  <!-- 15 THANK YOU -->
+  <section class="slide thanks" id="s15" aria-label="Slide 15: thank you and questions">
+    <div class="bgscene"><svg class="scene" data-scene="kitchen" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><pattern id="k-tile" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#f4e4cc"/><rect width="40" height="40" fill="#e7cfad"/><rect x="40" y="40" width="40" height="40" fill="#e7cfad"/></pattern><pattern id="k-ging" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#f1b9ab"/><rect width="12" height="24" fill="#e29684" opacity=".6"/><rect width="24" height="12" fill="#e29684" opacity=".6"/></pattern></defs><rect width="1600" height="1000" fill="#f8eedf"/><rect y="560" width="1600" height="440" fill="url(#k-tile)"/><rect x="1060" y="110" width="380" height="320" rx="6" fill="#bfe0ec" stroke="#b98d63" stroke-width="18"/><line x1="1250" y1="110" x2="1250" y2="430" stroke="#b98d63" stroke-width="10"/><line x1="1060" y1="270" x2="1440" y2="270" stroke="#b98d63" stroke-width="10"/><circle cx="1360" cy="190" r="34" fill="#ffe7a3"/><path d="M1030 90 H1180 C1150 220 1120 330 1150 450 H1030Z" fill="url(#k-ging)"/><path d="M1470 90 H1320 C1350 220 1380 330 1350 450 H1470Z" fill="url(#k-ging)"/><rect x="1010" y="78" width="480" height="16" rx="8" fill="#9c7350"/><rect x="120" y="250" width="460" height="18" rx="4" fill="#a8774d"/><rect x="150" y="170" width="70" height="80" rx="12" fill="#d9e6d0" stroke="#9fb58f" stroke-width="4"/><rect x="145" y="160" width="80" height="16" rx="5" fill="#c4583f"/><rect x="250" y="190" width="60" height="60" rx="10" fill="#f3d9a4" stroke="#d1ad6a" stroke-width="4"/><rect x="245" y="180" width="70" height="14" rx="5" fill="#4f7a68"/><rect x="340" y="150" width="80" height="100" rx="14" fill="#f6e7e1" stroke="#d7a99a" stroke-width="4"/><rect x="335" y="140" width="90" height="16" rx="5" fill="#c4583f"/><path d="M460 250 q10 -60 50 -60 q40 0 50 60z" fill="#7c9a6b"/><line x1="680" y1="90" x2="900" y2="90" stroke="#8d6748" stroke-width="8"/><path d="M720 90 v90 m-18 0 a18 26 0 1 0 36 0 a18 26 0 1 0 -36 0" stroke="#8d6748" stroke-width="7" fill="none"/><path d="M800 90 v110" stroke="#8d6748" stroke-width="7"/><circle cx="800" cy="220" r="22" fill="#8d6748"/><path d="M870 90 v80 l-14 50 h28 l-14 -50" stroke="#8d6748" stroke-width="7" fill="#c9a27a"/><rect y="640" width="1600" height="34" fill="#b98d63"/><rect y="674" width="1600" height="326" fill="#ead2b0"/><rect x="40" y="704" width="300" height="250" rx="10" fill="none" stroke="#d2b28a" stroke-width="6"/><circle cx="310" cy="830" r="9" fill="#b98d63"/><rect x="380" y="704" width="300" height="250" rx="10" fill="none" stroke="#d2b28a" stroke-width="6"/><circle cx="650" cy="830" r="9" fill="#b98d63"/><rect x="720" y="704" width="300" height="250" rx="10" fill="none" stroke="#d2b28a" stroke-width="6"/><circle cx="990" cy="830" r="9" fill="#b98d63"/><rect x="1060" y="704" width="300" height="250" rx="10" fill="none" stroke="#d2b28a" stroke-width="6"/><circle cx="1330" cy="830" r="9" fill="#b98d63"/><rect x="1400" y="704" width="300" height="250" rx="10" fill="none" stroke="#d2b28a" stroke-width="6"/><circle cx="1670" cy="830" r="9" fill="#b98d63"/><ellipse cx="300" cy="590" rx="90" ry="60" fill="#5f8f7c"/><path d="M220 570 q-60 -10 -70 40" stroke="#5f8f7c" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M380 580 q50 10 40 -40" stroke="#5f8f7c" stroke-width="14" fill="none" stroke-linecap="round"/><rect x="270" y="520" width="60" height="16" rx="8" fill="#4a7564"/><path d="M560 640 v-70 h120 v70" fill="#f7f1e6" stroke="#d2b28a" stroke-width="5"/><path d="M600 545 q20 -30 40 0" stroke="#d2b28a" stroke-width="5" fill="none"/></svg></div><div class="bgveil"></div>
+    <div class="ty">
+      <h2 class="big">Thank you!</h2>
+      <div class="q">Questions? <span>We’re happy to explain.</span></div>
+      <div class="gbubble">“If you can explain it simply, you really understand it.”<small>The idea behind our app</small>
+        <button class="say" data-who="grandma" data-text="If you can explain it simply, you really understand it."><span class="ico">🔊</span>Hear Grandma</button></div>
+    </div>
+    <div class="qrbig">
+      <a href="https://teach-grandma-well.base44.app/" target="_blank" rel="noopener" aria-label="QR code to the live app"><svg width="100%" height="100%" shape-rendering="crispEdges" version="1.1" viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg"><path fill="#1f2633" d="M0,0H1V1H0zM1,0H2V1H1zM2,0H3V1H2zM3,0H4V1H3zM4,0H5V1H4zM5,0H6V1H5zM6,0H7V1H6zM8,0H9V1H8zM9,0H10V1H9zM10,0H11V1H10zM11,0H12V1H11zM13,0H14V1H13zM15,0H16V1H15zM16,0H17V1H16zM22,0H23V1H22zM23,0H24V1H23zM24,0H25V1H24zM25,0H26V1H25zM26,0H27V1H26zM27,0H28V1H27zM28,0H29V1H28zM0,1H1V2H0zM6,1H7V2H6zM11,1H12V2H11zM12,1H13V2H12zM13,1H14V2H13zM14,1H15V2H14zM17,1H18V2H17zM19,1H20V2H19zM22,1H23V2H22zM28,1H29V2H28zM0,2H1V3H0zM2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM6,2H7V3H6zM10,2H11V3H10zM12,2H13V3H12zM15,2H16V3H15zM16,2H17V3H16zM17,2H18V3H17zM18,2H19V3H18zM20,2H21V3H20zM22,2H23V3H22zM24,2H25V3H24zM25,2H26V3H25zM26,2H27V3H26zM28,2H29V3H28zM0,3H1V4H0zM2,3H3V4H2zM3,3H4V4H3zM4,3H5V4H4zM6,3H7V4H6zM8,3H9V4H8zM10,3H11V4H10zM13,3H14V4H13zM15,3H16V4H15zM18,3H19V4H18zM19,3H20V4H19zM22,3H23V4H22zM24,3H25V4H24zM25,3H26V4H25zM26,3H27V4H26zM28,3H29V4H28zM0,4H1V5H0zM2,4H3V5H2zM3,4H4V5H3zM4,4H5V5H4zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM14,4H15V5H14zM15,4H16V5H15zM16,4H17V5H16zM18,4H19V5H18zM20,4H21V5H20zM22,4H23V5H22zM24,4H25V5H24zM25,4H26V5H25zM26,4H27V5H26zM28,4H29V5H28zM0,5H1V6H0zM6,5H7V6H6zM8,5H9V6H8zM9,5H10V6H9zM10,5H11V6H10zM12,5H13V6H12zM16,5H17V6H16zM19,5H20V6H19zM22,5H23V6H22zM28,5H29V6H28zM0,6H1V7H0zM1,6H2V7H1zM2,6H3V7H2zM3,6H4V7H3zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM16,6H17V7H16zM18,6H19V7H18zM20,6H21V7H20zM22,6H23V7H22zM23,6H24V7H23zM24,6H25V7H24zM25,6H26V7H25zM26,6H27V7H26zM27,6H28V7H27zM28,6H29V7H28zM8,7H9V8H8zM10,7H11V8H10zM14,7H15V8H14zM15,7H16V8H15zM16,7H17V8H16zM17,7H18V8H17zM18,7H19V8H18zM0,8H1V9H0zM4,8H5V9H4zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM9,8H10V9H9zM10,8H11V9H10zM11,8H12V9H11zM12,8H13V9H12zM13,8H14V9H13zM14,8H15V9H14zM17,8H18V9H17zM19,8H20V9H19zM20,8H21V9H20zM21,8H22V9H21zM22,8H23V9H22zM23,8H24V9H23zM24,8H25V9H24zM25,8H26V9H25zM28,8H29V9H28zM4,9H5V10H4zM9,9H10V10H9zM12,9H13V10H12zM14,9H15V10H14zM15,9H16V10H15zM16,9H17V10H16zM17,9H18V10H17zM18,9H19V10H18zM22,9H23V10H22zM23,9H24V10H23zM24,9H25V10H24zM25,9H26V10H25zM26,9H27V10H26zM27,9H28V10H27zM28,9H29V10H28zM2,10H3V11H2zM3,10H4V11H3zM6,10H7V11H6zM8,10H9V11H8zM11,10H12V11H11zM12,10H13V11H12zM13,10H14V11H13zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM17,10H18V11H17zM18,10H19V11H18zM20,10H21V11H20zM21,10H22V11H21zM24,10H25V11H24zM28,10H29V11H28zM0,11H1V12H0zM1,11H2V12H1zM2,11H3V12H2zM5,11H6V12H5zM8,11H9V12H8zM9,11H10V12H9zM11,11H12V12H11zM13,11H14V12H13zM17,11H18V12H17zM20,11H21V12H20zM21,11H22V12H21zM22,11H23V12H22zM23,11H24V12H23zM25,11H26V12H25zM27,11H28V12H27zM28,11H29V12H28zM0,12H1V13H0zM1,12H2V13H1zM4,12H5V13H4zM5,12H6V13H5zM6,12H7V13H6zM7,12H8V13H7zM8,12H9V13H8zM9,12H10V13H9zM10,12H11V13H10zM12,12H13V13H12zM13,12H14V13H13zM15,12H16V13H15zM17,12H18V13H17zM20,12H21V13H20zM27,12H28V13H27zM0,13H1V14H0zM1,13H2V14H1zM2,13H3V14H2zM7,13H8V14H7zM8,13H9V14H8zM9,13H10V14H9zM10,13H11V14H10zM13,13H14V14H13zM14,13H15V14H14zM15,13H16V14H15zM17,13H18V14H17zM18,13H19V14H18zM22,13H23V14H22zM23,13H24V14H23zM24,13H25V14H24zM25,13H26V14H25zM26,13H27V14H26zM27,13H28V14H27zM28,13H29V14H28zM0,14H1V15H0zM2,14H3V15H2zM4,14H5V15H4zM6,14H7V15H6zM9,14H10V15H9zM11,14H12V15H11zM15,14H16V15H15zM16,14H17V15H16zM17,14H18V15H17zM18,14H19V15H18zM25,14H26V15H25zM26,14H27V15H26zM28,14H29V15H28zM0,15H1V16H0zM2,15H3V16H2zM5,15H6V16H5zM11,15H12V16H11zM14,15H15V16H14zM15,15H16V16H15zM17,15H18V16H17zM20,15H21V16H20zM22,15H23V16H22zM23,15H24V16H23zM27,15H28V16H27zM28,15H29V16H28zM0,16H1V17H0zM3,16H4V17H3zM6,16H7V17H6zM7,16H8V17H7zM9,16H10V17H9zM10,16H11V17H10zM13,16H14V17H13zM14,16H15V17H14zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM19,16H20V17H19zM20,16H21V17H20zM21,16H22V17H21zM27,16H28V17H27zM0,17H1V18H0zM4,17H5V18H4zM9,17H10V18H9zM10,17H11V18H10zM11,17H12V18H11zM12,17H13V18H12zM15,17H16V18H15zM17,17H18V18H17zM18,17H19V18H18zM22,17H23V18H22zM23,17H24V18H23zM24,17H25V18H24zM25,17H26V18H25zM27,17H28V18H27zM28,17H29V18H28zM4,18H5V19H4zM5,18H6V19H5zM6,18H7V19H6zM7,18H8V19H7zM11,18H12V19H11zM12,18H13V19H12zM13,18H14V19H13zM14,18H15V19H14zM15,18H16V19H15zM16,18H17V19H16zM18,18H19V19H18zM22,18H23V19H22zM26,18H27V19H26zM28,18H29V19H28zM2,19H3V20H2zM3,19H4V20H3zM9,19H10V20H9zM11,19H12V20H11zM12,19H13V20H12zM13,19H14V20H13zM15,19H16V20H15zM17,19H18V20H17zM19,19H20V20H19zM20,19H21V20H20zM27,19H28V20H27zM28,19H29V20H28zM0,20H1V21H0zM1,20H2V21H1zM2,20H3V21H2zM5,20H6V21H5zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM10,20H11V21H10zM12,20H13V21H12zM13,20H14V21H13zM16,20H17V21H16zM17,20H18V21H17zM20,20H21V21H20zM21,20H22V21H21zM22,20H23V21H22zM23,20H24V21H23zM24,20H25V21H24zM25,20H26V21H25zM28,20H29V21H28zM8,21H9V22H8zM9,21H10V22H9zM10,21H11V22H10zM13,21H14V22H13zM14,21H15V22H14zM15,21H16V22H15zM18,21H19V22H18zM19,21H20V22H19zM20,21H21V22H20zM24,21H25V22H24zM28,21H29V22H28zM0,22H1V23H0zM1,22H2V23H1zM2,22H3V23H2zM3,22H4V23H3zM4,22H5V23H4zM5,22H6V23H5zM6,22H7V23H6zM8,22H9V23H8zM10,22H11V23H10zM11,22H12V23H11zM12,22H13V23H12zM15,22H16V23H15zM19,22H20V23H19zM20,22H21V23H20zM22,22H23V23H22zM24,22H25V23H24zM25,22H26V23H25zM26,22H27V23H26zM28,22H29V23H28zM0,23H1V24H0zM6,23H7V24H6zM9,23H10V24H9zM10,23H11V24H10zM14,23H15V24H14zM15,23H16V24H15zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM24,23H25V24H24zM27,23H28V24H27zM0,24H1V25H0zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM6,24H7V25H6zM8,24H9V25H8zM13,24H14V25H13zM14,24H15V25H14zM17,24H18V25H17zM19,24H20V25H19zM20,24H21V25H20zM21,24H22V25H21zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24zM25,24H26V25H25zM27,24H28V25H27zM0,25H1V26H0zM2,25H3V26H2zM3,25H4V26H3zM4,25H5V26H4zM6,25H7V26H6zM15,25H16V26H15zM16,25H17V26H16zM18,25H19V26H18zM20,25H21V26H20zM21,25H22V26H21zM28,25H29V26H28zM0,26H1V27H0zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM6,26H7V27H6zM9,26H10V27H9zM11,26H12V27H11zM12,26H13V27H12zM13,26H14V27H13zM15,26H16V27H15zM17,26H18V27H17zM25,26H26V27H25zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM0,27H1V28H0zM6,27H7V28H6zM9,27H10V28H9zM10,27H11V28H10zM11,27H12V28H11zM14,27H15V28H14zM16,27H17V28H16zM17,27H18V28H17zM18,27H19V28H18zM20,27H21V28H20zM21,27H22V28H21zM22,27H23V28H22zM23,27H24V28H23zM25,27H26V28H25zM27,27H28V28H27zM28,27H29V28H28zM0,28H1V29H0zM1,28H2V29H1zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM8,28H9V29H8zM11,28H12V29H11zM12,28H13V29H12zM16,28H17V29H16zM17,28H18V29H17zM20,28H21V29H20zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM27,28H28V29H27z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></a>
+      <span class="hand">scan &amp; teach Grandma yourself</span>
+      <a class="url" href="https://teach-grandma-well.base44.app/" target="_blank" rel="noopener"><i class="pulse"></i>teach-grandma-well.base44.app</a>
+    </div>
+    <div class="next"><div class="eyebrow">Next step</div><p><b>Next:</b> help learners who are <b>stuck</b> – a hint after two tries.</p></div>
+    <div class="names">Artem Batyr · Daria Chaiun · Zhenya Tacheva · Biniam Gebreyohannes</div>
+  </section>
+
+  <!-- 6 DESIGN REQUIREMENTS -->
+  <section class="slide paper dr" id="s6" aria-label="Slide 6: design requirements">
+    <div class="hd sage"><div class="eyebrow">Backup · Design</div><h2>Eight design requirements</h2></div>
+    <div class="grid8">
+      <div class="t pop" style="--i:0"><div class="d">D1</div><div class="e">✋</div><h4>Ask, don’t tell</h4><p>The listener never explains or gives the answer.</p></div>
+      <div class="t pop" style="--i:1"><div class="d">D2</div><div class="e">🎯</div><h4>One question at a time</h4><p>Most important gap first – wrong before missing.</p></div>
+      <div class="t pop" style="--i:2"><div class="d">D3</div><div class="e">📋</div><h4>Grounded in expert knowledge</h4><p>Analysis based on a key-idea checklist.</p></div>
+      <div class="t pop" style="--i:3"><div class="d">D4</div><div class="e">📖</div><h4>Prepare, then teach</h4><p>A short card first (Fiorella &amp; Mayer 2013).</p></div>
+      <div class="t pop" style="--i:4"><div class="d">D5</div><div class="e">🤝</div><h4>Support that fades</h4><p>Only two hints per session (Zaky et al. 2026).</p></div>
+      <div class="t pop" style="--i:5"><div class="d">D6</div><div class="e">🏁</div><h4>Clear feedback at the end</h4><p>Understood · unclear · where to look next.</p></div>
+      <div class="t new pop" style="--i:6"><div class="d">D7</div><div class="e">🎚️</div><h4>Adapt to the learner</h4><p>Topics, depth and language follow role and level.</p><span class="newb">new!</span></div>
+      <div class="t new pop" style="--i:7"><div class="d">D8</div><div class="e">♿</div><h4>Accessible to everyone</h4><p>WCAG AA; read, listen or speak.</p><span class="newb">new!</span></div>
+    </div>
+  </section>
+
+  <!-- 7 START PAGE -->
+  <section class="slide paper start" id="s7" aria-label="Slide 7: start page">
+    <div class="hd"><div class="eyebrow">Backup · The prototype</div><h2>One start page: who you are, what, and to whom</h2></div>
+    <div class="flow">
+      <div class="fl pop" style="--i:0"><div class="num">1</div><div><h4>Who are you?</h4><p>Pupil · University student · Teacher · Professional</p></div></div>
+      <div class="fl pop" style="--i:1"><div class="num">2</div><div><h4>How much do you know?</h4><p>🌱 new · 🌿 basics · 🌳 knows it well. Pupils: class 3–12 + subject</p></div></div>
+      <div class="fl pop" style="--i:2"><div class="num">3</div><div><h4>What do you want to explain?</h4><p>30 AI topics – your level first, then “Ready for a challenge?”</p></div></div>
+      <div class="fl pop" style="--i:3"><div class="num">4</div><div><h4>Pick a door</h4><p>Six listeners, three recommended for your role.</p></div></div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="lbl">1 · WHO ARE YOU?</div>
+      <div class="row"><span class="ch">🎒 Pupil</span><span class="ch sel">🎓 University student</span><span class="ch">🧑‍🏫 Teacher</span><span class="ch">💼 Professional</span></div>
+      <div class="row"><span class="ch">🌱 New to AI</span><span class="ch sel">🌿 I know the basics</span><span class="ch">🌳 I know it well</span></div>
+      <div class="lbl">2 · WHAT DO YOU WANT TO EXPLAIN?</div>
+      <div class="dd"><span>🌿 What are tokens?</span><small>Recommended for you ▾</small></div>
+      <div class="lbl">3 · PICK A DOOR — WHO DO YOU WANT TO TEACH?</div>
+      <div class="mdoors" id="mdoors"></div>
+    </div>
+  </section>
+
+  <!-- 9 EVERYONE -->
+  <section class="slide paper every" id="s9" aria-label="Slide 9: made for everyone">
+    <div class="hd"><div class="eyebrow">Backup · For everyone</div><h2>Made for everyone – and fun to use</h2></div>
+    <div class="card pop" style="left:70px;top:165px;--i:0"><div class="big-emo">🌍</div><h3>Six languages</h3><p>EN · DE · FR · IT · ES · УКР. Write in any language – the analysis checks meaning, not grammar. Materials are translated once and saved.</p></div>
+    <div class="card pop" style="left:690px;top:165px;--i:1"><div class="big-emo">♿</div><h3>Accessibility</h3><p>Light, dark and high-contrast theme, text size 90–150 %, two readable fonts, reduce motion, keyboard and screen-reader support.</p></div>
+    <div class="card b pop" style="left:70px;top:385px;--i:2"><div class="big-emo">🔊</div><h3>Voices</h3><p>Every listener reads aloud in their own voice. Speak instead of typing with the microphone button.</p></div>
+    <div class="card b pop" style="left:690px;top:385px;--i:3"><div class="big-emo">🎉</div><h3>Fun</h3><p>Doors open in 3D, rooms move, a tick is drawn for every idea, badges like “Grandma approves”. All animations can be switched off.</p></div>
+    <div class="greet" aria-live="off"><span class="flag" id="gflag">EN</span><span class="g" id="gtext">Hey! In my seminar everyone talks about “tokens”. Can you explain it?</span>
+      <button class="say" id="sayLina"><span class="ico">🔊</span>Hear Lina</button></div>
+  </section>
+
+  <!-- 12 BUGS -->
+  <section class="slide paper" id="s12" aria-label="Slide 12: bugs we squashed">
+    <div class="hd"><div class="eyebrow">Backup · Iterations</div><h2>Bugs we squashed – and one we found</h2></div>
+    <div class="bugs6">
+      <div class="bug" style="--i:0"><div class="was"><b>Bug</b>The CEO called us “dear”</div><div class="fix"><b>Fix</b>Own speaking style + examples per listener: “stay in your own voice”</div><span class="stamp">FIXED</span></div>
+      <div class="bug" style="--i:1"><div class="was"><b>Bug</b>Questions gave the answer away</div><div class="fix"><b>Fix</b>Bad examples in the prompt + an AI guard</div><span class="stamp">FIXED</span></div>
+      <div class="bug" style="--i:2"><div class="was"><b>Bug</b>Same question again and again</div><div class="fix"><b>Pilot</b>same misconception in 27 of 31 turns → switch idea or hint after 2 tries</div><span class="stamp" style="color:var(--brick);border-color:var(--brick)">OPEN</span></div>
+      <div class="bug" style="--i:3"><div class="was"><b>Bug</b>Hints leaked to the listener</div><div class="fix"><b>Fix</b>Separate hint prompt, never in the conversation</div><span class="stamp">FIXED</span></div>
+      <div class="bug" style="--i:4"><div class="was"><b>Bug</b>Lina lost the topic (“those two ways”?)</div><div class="fix"><b>Fix</b>Greeting names the topic · <code>on_topic</code> check · build on the learner’s own words</div><span class="stamp">FIXED</span></div>
+      <div class="bug" style="--i:5"><div class="was"><b>Bug</b>Lina was thinking… forever</div><div class="fix"><b>Fix</b>Short focused prompts · guard rewrites only when flagged · done skips the rest</div><span class="stamp">BETTER</span></div>
+    </div>
+  </section>
+
+</div>
+</div>
+<div class="nav" role="navigation" aria-label="Slides">
+  <button id="prev" type="button" aria-label="Previous slide">←</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count">1 / 15</span>
+  <button id="next" type="button" aria-label="Next slide">→</button>
+  <button id="fs" type="button" aria-label="Full screen">⛶</button>
+</div>
+<script>
+const DOORS = [{"name": "Grandma Rosa", "role": "retired seamstress", "emoji": "👵", "color": "#c4583f"}, {"name": "Leo (10)", "role": "football & “but why?”", "emoji": "👦", "color": "#4f8fd6"}, {"name": "Lina", "role": "history student", "emoji": "👩‍🎓", "color": "#7a5638"}, {"name": "Marco", "role": "colleague, Accounting", "emoji": "👨‍💼", "color": "#7f8f9e"}, {"name": "Mr. Weber", "role": "primary school teacher", "emoji": "👨‍🏫", "color": "#4f7a68"}, {"name": "Ms. Brandt", "role": "logistics CEO", "emoji": "💼", "color": "#2b3446"}];
+const RECOMMENDED = ["Grandma Rosa", "Lina", "Ms. Brandt"]; // for a university student
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0;
+const $ = id => document.getElementById(id);
+
+// doors on the cover
+DOORS.forEach((d, i) => {
+  const door = document.createElement("div"); door.className = "door"; door.style.setProperty("--door", d.color); door.style.setProperty("--i", i);
+  door.innerHTML = `<div class="inner"></div><div class="emo">${d.emoji}</div><div class="knob"></div>`;
+  const b = document.createElement("b"); b.textContent = d.name; const sm = document.createElement("small"); sm.textContent = d.role; b.append(sm); door.append(b);
+  $("doors").append(door);
+});
+// mini doors on the start-page mock (recommended first)
+[...DOORS].sort((a, b) => RECOMMENDED.includes(b.name) - RECOMMENDED.includes(a.name)).forEach((d, i) => {
+  const md = document.createElement("div"); md.className = "md"; md.style.setProperty("--door", d.color); md.style.setProperty("--i", i);
+  md.innerHTML = `${RECOMMENDED.includes(d.name) ? '<span class="rib">★ Recommended</span>' : ''}<div class="e">${d.emoji}</div><div class="k"></div>`;
+  const b = document.createElement("b"); b.textContent = d.name.replace(" (10)", ""); md.append(b);
+  $("mdoors").append(md);
+});
+
+// fit the 1280x720 stage into the window
+function fit(){ const s = Math.min(innerWidth / 1280, (innerHeight - 70) / 720); $("stage").style.transform = `translate(-50%,-50%) scale(${Math.max(s, .2)})`; }
+addEventListener("resize", fit); fit();
+
+// typed JSON on the tech slide: one P5 turn
+const JSON_LINES = [
+  ['c','// ① hidden analysis · Lina · topic: tokens · level 🌿'],
+  ['p','{'],
+  ['p','  '],['k','"on_topic"'],['p',': true,\n'],
+  ['p','  '],['k','"covered"'],['p',': ['],['s','"K1"'],['p','],  '],['k','"missing"'],['p',': ['],['s','"K2"'],['p',', '],['s','"K3"'],['p','],\n'],
+  ['p','  '],['k','"wrong"'],['p',': [],  '],['k','"target_id"'],['p',': '],['s','"K2"'],['p',',\n'],
+  ['p','  '],['k','"learner_quote"'],['p',': '],['s','"it cuts text into pieces"'],['p',',\n'],
+  ['c','  // ② persona reply → ③ guard: no flags\n'],
+  ['p','  '],['k','"reply"'],['p',': '],['s','"Pieces? Like whole words, or smaller bits?"'],['p',',\n'],
+  ['p','  '],['k','"done"'],['p',': false\n}'],
+];
+let typing;
+function typeJSON(){
+  clearTimeout(typing); const pre = $("jsonOut"); pre.textContent = "";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const parts = JSON_LINES.map(([cls, t], i) => [cls, i === 0 ? t + "\n" : t]);
+  const full = () => { pre.textContent = ""; parts.forEach(([cls, t]) => { const sp = document.createElement("span"); if (cls !== "p") sp.className = cls; sp.textContent = t; pre.append(sp); }); };
+  if (reduce) return full();
+  let pi = 0, ci = 0, span = null;
+  const tick = () => {
+    if (pi >= parts.length) return;
+    const [cls, t] = parts[pi];
+    if (!span){ span = document.createElement("span"); if (cls !== "p") span.className = cls; pre.append(span); }
+    span.textContent += t[ci++] || "";
+    if (ci >= t.length){ pi++; ci = 0; span = null; }
+    typing = setTimeout(tick, 12);
+  };
+  typing = setTimeout(tick, 700);
+}
+
+// rotating greeting in six languages (slide 9)
+const GREET = [
+  ['EN', 'en', 'Hey! In my seminar everyone talks about “tokens”. Can you explain it?'],
+  ['DE', 'de', 'Hey! In meinem Seminar reden alle über „Tokens“. Kannst du mir das erklären?'],
+  ['FR', 'fr', 'Salut ! Dans mon séminaire, tout le monde parle de « tokens ». Tu peux m’expliquer ?'],
+  ['IT', 'it', 'Ciao! Nel mio seminario tutti parlano di “token”. Me lo spieghi?'],
+  ['ES', 'es', '¡Hola! En mi seminario todos hablan de los “tokens”. ¿Me lo explicas?'],
+  ['УКР', 'uk', 'Привіт! На моєму семінарі всі говорять про «токени». Поясниш мені?'],
+];
+let gi = 0, gTimer;
+function showGreet(i){ gi = i % GREET.length; const [f, , t] = GREET[gi]; const g = $("gtext"); g.style.opacity = 0; setTimeout(() => { $("gflag").textContent = f; g.textContent = t; g.style.opacity = 1; }, 300); }
+function startGreet(){ clearInterval(gTimer); showGreet(0); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) gTimer = setInterval(() => showGreet(gi + 1), 3200); }
+
+// ---------- voices (browser speech; no files, works offline) ----------
+const synth = window.speechSynthesis;
+let ALL = [], VOICES = [];
+function loadVoices(){ ALL = synth ? synth.getVoices() : []; VOICES = ALL.filter(v => /^en/i.test(v.lang)); }
+if (synth){ loadVoices(); synth.onvoiceschanged = loadVoices; }
+const pick = (re, fallbackIdx) => VOICES.find(v => re.test(v.name)) || VOICES[fallbackIdx % Math.max(VOICES.length,1)] || null;
+// female voices first, never a known male voice (names differ per OS/browser)
+const FEM_RE = /(female|frau|femme|donna|mujer|Samantha|Karen|Moira|Fiona|Victoria|Kate|Serena|Susan|Hazel|Zira|Libby|Sonia|Aria|Jenny|Ava|Allison|Anna|Katja|Hedda|Amala|Petra|Marlene|Vicki|Google Deutsch|Am[eé]lie|Audrey|Denise|Julie|Hortense|Marie|Google fran|Alice|Federica|Elsa|Isabella|Paola|Google italiano|M[oó]nica|Paulina|Helena|Laura|Elvira|Marisol|Lucia|Lesya|Polina)/i;
+const MALE_RE = /(male\b|Daniel|Alex\b|Fred|David|Mark|George|Arthur|Rishi|Ryan|Guy|Tom\b|Aaron|Markus|Yannick|Stefan|Conrad|Killian|Thomas|Paul\b|Henri|Claude|Luca|Cosimo|Diego|Jorge|Pablo|[AÁ]lvaro|Juan|Ostap|Google espa)/i;
+function femaleFor(lang){
+  const L = ALL.filter(x => x.lang && x.lang.toLowerCase().startsWith(lang));
+  return L.find(v => FEM_RE.test(v.name) && !/\bmale\b/i.test(v.name)) || L.find(v => !MALE_RE.test(v.name)) || L[0] || null;
+}
+const CAST = {
+  grandma: () => { const g = VOICES.find(v => /grandma/i.test(v.name)); return g ? { voice: g, pitch: 1, rate: .85 } : { voice: VOICES.find(v => /(Moira|Fiona|Karen|Victoria|Kate|Serena|Martha|Susan|Hazel|Zira|Libby|Sonia|Female|Samantha)/i.test(v.name)) || femaleFor("en"), pitch: 1.15, rate: .72 }; },
+  marco:   () => ({ voice: pick(/(Daniel|Alex|Fred|David|Mark|George|Arthur|Rishi|Ryan|Male|Thomas)/i, 1), pitch: .85, rate: .98 }),
+  student: () => ({ voice: pick(/(Google US English|Aaron|Allison|Ava|Nicky|Jenny|Aria|Guy|Tom)/i, 2), pitch: 1.05, rate: 1.05 }),
+  lina:    () => { const lang = GREET[gi][1]; const v = femaleFor(lang); return { voice: v, pitch: v && FEM_RE.test(v.name) ? 1.1 : 1.3, rate: 1.0, lang }; }
+};
+let activeBtn = null;
+function stopVoices(){ if (synth) synth.cancel(); document.querySelectorAll(".say.playing").forEach(b => b.classList.remove("playing")); document.querySelectorAll(".msg.talking").forEach(m => m.classList.remove("talking")); activeBtn = null; }
+function speak(text, who, onend){
+  const u = new SpeechSynthesisUtterance(text), c = CAST[who]();
+  if (c.voice) u.voice = c.voice; u.pitch = c.pitch; u.rate = c.rate; u.lang = (c.voice && c.voice.lang) || c.lang || "en-GB";
+  u.onend = onend; u.onerror = onend; synth.speak(u);
+}
+function play(btn, lines){
+  if (!synth){ btn.title = "Your browser has no speech voices"; return; }
+  const was = activeBtn === btn; stopVoices(); if (was) return;
+  activeBtn = btn; btn.classList.add("playing");
+  let i = 0;
+  const next = () => {
+    document.querySelectorAll(".msg.talking").forEach(m => m.classList.remove("talking"));
+    if (activeBtn !== btn || i >= lines.length){ if (activeBtn === btn) stopVoices(); return; }
+    const L = lines[i++]; if (L.el) L.el.classList.add("talking");
+    speak(L.text, L.who, () => setTimeout(next, 250));
+  };
+  next();
+}
+document.querySelectorAll(".say[data-text]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); play(b, [{ text: b.dataset.text, who: b.dataset.who }]); }));
+$("playchat").addEventListener("click", e => {
+  e.stopPropagation();
+  const lines = [...document.querySelectorAll("#s3 .chat .msg")].filter(m => !m.classList.contains("tip"))
+    .map(m => ({ el: m, text: m.textContent, who: m.classList.contains("p") ? "grandma" : "student" }));
+  play(e.currentTarget, lines);
+});
+$("sayLina").addEventListener("click", e => { e.stopPropagation(); clearInterval(gTimer); play(e.currentTarget, [{ text: GREET[gi][2], who: "lina" }]); });
+
+
+let demoReady = null;
+function loadDemo(){
+  if (demoReady) return demoReady;
+  const v = $("demov");
+  demoReady = fetch("demo.mp4").then(r => { if (!r.ok) throw 0; return r.blob(); })
+    .then(b => { v.src = URL.createObjectURL(b.type ? b : new Blob([b], {type: "video/mp4"})); })
+    .catch(() => { v.src = "demo.mp4"; });
+  return demoReady;
+}
+function openDemo(){ stopVoices(); document.body.classList.add("vopen"); $("vclose").focus(); const v = $("demov");
+  loadDemo().then(() => { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); }); }
+function closeDemo(){ const v = $("demov"); v.pause(); document.body.classList.remove("vopen"); $("qrdemo").focus(); }
+function go(n){
+  stopVoices(); clearInterval(gTimer);
+  cur = (n + slides.length) % slides.length;
+  slides.forEach((s, i) => { s.classList.toggle("on", i === cur); s.setAttribute("aria-hidden", i === cur ? "false" : "true"); });
+  [...$("dots").children].forEach((d, i) => d.classList.toggle("on", i === cur));
+  $("count").textContent = `${cur + 1} / ${slides.length}`;
+  if (slides[cur].id === "s10") typeJSON();
+  if (slides[cur].id === "s9") startGreet();
+  try { history.replaceState(null, "", "#s" + (cur + 1)); } catch (_) {}
+}
+slides.forEach((_, i) => { const d = document.createElement("i"); d.title = `Slide ${i + 1}`; d.onclick = () => go(i); $("dots").append(d); });
+$("prev").onclick = () => go(cur - 1);
+$("next").onclick = () => go(cur + 1);
+$("fs").onclick = () => { const el = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen?.())?.catch?.(() => {}); };
+addEventListener("keydown", e => {
+  if (document.body.classList.contains("vopen")) { if (e.key === "Escape") closeDemo(); return; }
+  if (["ArrowRight","PageDown"," "].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  if (e.key === "Home") go(0);
+  if (e.key === "End") go(slides.length - 1);
+});
+$("qrdemo").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); openDemo(); });
+$("stage").addEventListener("click", e => { if (e.target.closest("button,a")) return; go(cur + 1); });
+const start = Number((location.hash.match(/^#s(\d{1,2})$/) || [])[1] || 1) - 1;
+go(Math.min(Math.max(start, 0), slides.length - 1));
+
+</script>
+
+<div id="vmodal" role="dialog" aria-modal="true" aria-label="Demo video of Explain It to Grandma" onclick="if(event.target===this)closeDemo()">
+  <div class="vbox"><button id="vclose" onclick="closeDemo()" aria-label="Close video">✕ Close</button>
+  <video id="demov" controls playsinline preload="none"></video>
+  <p>One minute in the app: prepare, teach Grandma Rosa, check. Scan the QR code to try it yourself.</p></div>
+</div>
+</body></html>
